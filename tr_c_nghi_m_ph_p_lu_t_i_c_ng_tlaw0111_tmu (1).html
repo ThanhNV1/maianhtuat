@@ -1,0 +1,3277 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ôn Thi Pháp Luật Đại Cương (TLAW0111) - TMU</title>
+    <!-- Tải Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tải Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Tải Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f0f4ff 0%, #f8fafc 50%, #eef2ff 100%);
+            min-height: 100vh;
+        }
+        /* Thanh cuộn tinh gọn */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+        /* Hiệu ứng chuyển động mượt */
+        .fade-in { animation: fadeIn 0.25s ease-in-out; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .option-btn { transition: all 0.18s ease; }
+        .option-btn:hover:not(:disabled) { transform: translateX(3px); }
+        /* Badge cấp độ */
+        .level-1 { background-color: #dcfce7; color: #166534; border: 1px solid #86efac; }
+        .level-2 { background-color: #fef9c3; color: #854d0e; border: 1px solid #fde047; }
+        .level-3 { background-color: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+    </style>
+</head>
+<body class="text-slate-800 antialiased selection:bg-indigo-200 selection:text-indigo-900">
+
+    <!-- Thanh điều hướng trên cùng (Header) -->
+    <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo & Tên học phần -->
+                <div class="flex items-center gap-3 cursor-pointer" onclick="switchTab('home')">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-blue-600 text-white flex items-center justify-center shadow-md">
+                        <i class="fa-solid fa-scale-balanced text-lg"></i>
+                    </div>
+                    <div>
+                        <h1 class="font-extrabold text-base sm:text-lg leading-tight text-slate-900">TLAW0111 <span class="text-indigo-600">Master</span></h1>
+                        <p class="text-[11px] font-medium text-slate-500 hidden sm:block">Pháp luật đại cương • TMU 2021</p>
+                    </div>
+                </div>
+
+                <!-- Menu Tab (Desktop) -->
+                <nav class="hidden md:flex items-center gap-1 bg-slate-100 p-1 rounded-xl">
+                    <button onclick="switchTab('home')" id="nav-home" class="nav-btn px-4 py-1.5 rounded-lg text-sm font-semibold transition">
+                        <i class="fa-solid fa-house mr-1.5"></i>Trang chủ
+                    </button>
+                    <button onclick="switchTab('practice')" id="nav-practice" class="nav-btn px-4 py-1.5 rounded-lg text-sm font-semibold transition">
+                        <i class="fa-solid fa-book-open mr-1.5"></i>Luyện tập
+                    </button>
+                    <button onclick="switchTab('exam')" id="nav-exam" class="nav-btn px-4 py-1.5 rounded-lg text-sm font-semibold transition">
+                        <i class="fa-solid fa-stopwatch mr-1.5"></i>Thi 50 câu (60p)
+                    </button>
+                    <button onclick="switchTab('mistakes')" id="nav-mistakes" class="nav-btn px-4 py-1.5 rounded-lg text-sm font-semibold transition relative">
+                        <i class="fa-solid fa-triangle-exclamation mr-1.5 text-rose-500"></i>Sổ lỗi
+                        <span id="mistake-badge-desktop" class="ml-1 inline-flex items-center justify-center px-1.5 py-0.5 text-[10px] font-bold leading-none text-white bg-rose-500 rounded-full">0</span>
+                    </button>
+                    <button onclick="switchTab('handbook')" id="nav-handbook" class="nav-btn px-4 py-1.5 rounded-lg text-sm font-semibold transition">
+                        <i class="fa-solid fa-graduation-cap mr-1.5"></i>Giáo trình & Mẹo
+                    </button>
+                </nav>
+
+                <!-- Nút hành động nhanh -->
+                <div class="flex items-center gap-2">
+                    <button onclick="startRandomExam()" class="bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-700 hover:to-blue-700 text-white text-xs sm:text-sm font-bold px-3.5 py-2 rounded-xl shadow-md hover:shadow-lg transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-shuffle"></i>
+                        <span class="hidden sm:inline">Tạo đề 50 câu</span>
+                        <span class="sm:hidden">Thi ngay</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menu Tab (Mobile) -->
+        <div class="md:hidden flex overflow-x-auto gap-1 px-3 py-2 border-t border-slate-100 bg-white">
+            <button onclick="switchTab('home')" id="mnav-home" class="mnav-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-semibold">Trang chủ</button>
+            <button onclick="switchTab('practice')" id="mnav-practice" class="mnav-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-semibold">Luyện tập</button>
+            <button onclick="switchTab('exam')" id="mnav-exam" class="mnav-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-semibold">Thi 60p</button>
+            <button onclick="switchTab('mistakes')" id="mnav-mistakes" class="mnav-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-semibold">Sổ lỗi (<span id="mistake-badge-mobile">0</span>)</button>
+            <button onclick="switchTab('handbook')" id="mnav-handbook" class="mnav-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-semibold">Giáo trình</button>
+        </div>
+    </header>
+
+    <!-- Nội dung chính -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-20">
+
+        <!-- ========== 1. TRANG CHỦ (HOME) ========== -->
+        <section id="tab-home" class="tab-content fade-in space-y-6">
+            <!-- Hero Banner -->
+            <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-indigo-700 via-blue-700 to-indigo-900 text-white p-6 sm:p-10 shadow-xl">
+                <div class="relative z-10 max-w-3xl">
+                    <div class="inline-flex items-center gap-2 bg-white/15 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-semibold mb-4 border border-white/20">
+                        <i class="fa-solid fa-star text-amber-300"></i> Bám sát Ngân hàng 200 câu & Giáo trình TMU 2021
+                    </div>
+                    <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight mb-3">
+                        Chinh phục điểm A+ <br class="hidden sm:block">Pháp luật đại cương (TLAW0111)
+                    </h2>
+                    <p class="text-indigo-100 text-sm sm:text-base mb-6 leading-relaxed">
+                        Hệ thống trắc nghiệm chuẩn gốc, giải thích siêu chi tiết theo Giáo trình Trường Đại học Thương mại, kèm <strong>Keyword ăn điểm</strong>, <strong>Mẹo nhớ 100%</strong> và <strong>Sổ lỗi thông minh</strong> tự động lưu câu sai.
+                    </p>
+                    <div class="flex flex-wrap gap-3">
+                        <button onclick="startRandomExam()" class="bg-amber-400 hover:bg-amber-300 text-slate-900 font-bold px-6 py-3 rounded-xl shadow-lg transition flex items-center gap-2">
+                            <i class="fa-solid fa-play"></i> Tạo đề thi 50 câu (60 phút)
+                        </button>
+                        <button onclick="switchTab('practice')" class="bg-white/15 hover:bg-white/25 text-white border border-white/30 font-semibold px-6 py-3 rounded-xl backdrop-blur-sm transition flex items-center gap-2">
+                            <i class="fa-solid fa-book-open"></i> Luyện theo chuyên đề
+                        </button>
+                    </div>
+                </div>
+                <div class="absolute -right-10 -bottom-10 opacity-10 pointer-events-none">
+                    <i class="fa-solid fa-scale-balanced text-[220px]"></i>
+                </div>
+            </div>
+
+            <!-- Thống kê nhanh -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm">
+                    <div class="w-10 h-10 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center mb-3"><i class="fa-solid fa-database"></i></div>
+                    <p class="text-2xl font-extrabold text-slate-900" id="stat-total">0</p>
+                    <p class="text-xs font-medium text-slate-500">Câu hỏi chuẩn tích hợp</p>
+                </div>
+                <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center mb-3"><i class="fa-solid fa-check-double"></i></div>
+                    <p class="text-2xl font-extrabold text-slate-900" id="stat-correct">0</p>
+                    <p class="text-xs font-medium text-slate-500">Lượt trả lời đúng</p>
+                </div>
+                <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm cursor-pointer hover:border-rose-300 transition" onclick="switchTab('mistakes')">
+                    <div class="w-10 h-10 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center mb-3"><i class="fa-solid fa-book-medical"></i></div>
+                    <p class="text-2xl font-extrabold text-rose-600" id="stat-mistakes">0</p>
+                    <p class="text-xs font-medium text-slate-500">Câu trong Sổ lỗi</p>
+                </div>
+                <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm">
+                    <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center mb-3"><i class="fa-solid fa-trophy"></i></div>
+                    <p class="text-2xl font-extrabold text-slate-900" id="stat-highscore">--</p>
+                    <p class="text-xs font-medium text-slate-500">Điểm thi thử cao nhất</p>
+                </div>
+            </div>
+
+            <!-- Bảng ma trận trọng số đề thi chuẩn TMU -->
+            <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                    <div>
+                        <h3 class="text-lg font-bold text-slate-900"><i class="fa-solid fa-table-cells text-indigo-600 mr-2"></i>Ma trận Đề thi ngẫu nhiên chuẩn Bộ môn</h3>
+                        <p class="text-xs text-slate-500 mt-0.5">Mỗi đề gồm 50 câu hỏi • 0,2 điểm/câu • Thang điểm 10 • Thời gian 60 phút</p>
+                    </div>
+                    <button onclick="startRandomExam()" class="text-xs font-bold text-indigo-600 hover:text-indigo-800 bg-indigo-50 px-3 py-1.5 rounded-lg">Bốc đề theo ma trận này <i class="fa-solid fa-arrow-right ml-1"></i></button>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-50 text-slate-600 border-y border-slate-200">
+                                <th class="py-3 px-4 font-bold">Phần / Chuyên đề</th>
+                                <th class="py-3 px-3 text-center font-bold text-emerald-700">Cấp độ 1 (Cơ bản)</th>
+                                <th class="py-3 px-3 text-center font-bold text-amber-700">Cấp độ 2 (Tổng hợp)</th>
+                                <th class="py-3 px-3 text-center font-bold text-rose-700">Cấp độ 3 (Vận dụng/Tính toán)</th>
+                                <th class="py-3 px-4 text-center font-bold text-indigo-700">Tổng câu</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100">
+                            <tr class="hover:bg-slate-50/70">
+                                <td class="py-2.5 px-4 font-semibold">Phần 1: Lý luận về Nhà nước & Bộ máy NN</td>
+                                <td class="py-2.5 px-3 text-center">3</td>
+                                <td class="py-2.5 px-3 text-center">2</td>
+                                <td class="py-2.5 px-3 text-center text-slate-300">0</td>
+                                <td class="py-2.5 px-4 text-center font-bold">5</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50/70">
+                                <td class="py-2.5 px-4 font-semibold">Phần 2: Pháp luật, QPPL, QHPL, VPPL & TNPL</td>
+                                <td class="py-2.5 px-3 text-center">7</td>
+                                <td class="py-2.5 px-3 text-center">11</td>
+                                <td class="py-2.5 px-3 text-center">2</td>
+                                <td class="py-2.5 px-4 text-center font-bold">20</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50/70">
+                                <td class="py-2.5 px-4 font-semibold">Phần 3: Luật Dân sự & Chia thừa kế</td>
+                                <td class="py-2.5 px-3 text-center">4</td>
+                                <td class="py-2.5 px-3 text-center">4</td>
+                                <td class="py-2.5 px-3 text-center">12</td>
+                                <td class="py-2.5 px-4 text-center font-bold">20</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50/70">
+                                <td class="py-2.5 px-4 font-semibold">Phần 4: Luật Hành chính</td>
+                                <td class="py-2.5 px-3 text-center text-slate-300">0</td>
+                                <td class="py-2.5 px-3 text-center">1</td>
+                                <td class="py-2.5 px-3 text-center">1</td>
+                                <td class="py-2.5 px-4 text-center font-bold">2</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50/70">
+                                <td class="py-2.5 px-4 font-semibold">Phần 5: Luật Hình sự</td>
+                                <td class="py-2.5 px-3 text-center">1</td>
+                                <td class="py-2.5 px-3 text-center">1</td>
+                                <td class="py-2.5 px-3 text-center">1</td>
+                                <td class="py-2.5 px-4 text-center font-bold">3</td>
+                            </tr>
+                            <tr class="bg-indigo-50/70 font-extrabold text-indigo-900">
+                                <td class="py-3 px-4">TỔNG CỘNG</td>
+                                <td class="py-3 px-3 text-center">15 câu (30%)</td>
+                                <td class="py-3 px-3 text-center">19 câu (38%)</td>
+                                <td class="py-3 px-3 text-center">16 câu (32%)</td>
+                                <td class="py-3 px-4 text-center text-indigo-700">50 câu (10đ)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== 2. LUYỆN TẬP (PRACTICE) ========== -->
+        <section id="tab-practice" class="tab-content hidden fade-in space-y-5">
+            <!-- Bộ lọc chuyên đề & cấp độ -->
+            <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                <div class="flex flex-wrap items-center gap-3">
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-500 uppercase mb-1">Chuyên đề (Phần)</label>
+                        <select id="filter-part" onchange="applyPracticeFilter()" class="bg-slate-50 border border-slate-300 text-slate-800 text-sm rounded-xl px-3 py-2 font-medium focus:ring-2 focus:ring-indigo-500 outline-none">
+                            <option value="all">Tất cả 5 phần</option>
+                            <option value="1">Phần 1: Nhà nước & Bộ máy NN</option>
+                            <option value="2">Phần 2: Lý luận Pháp luật, QPPL, VPPL</option>
+                            <option value="3">Phần 3: Luật Dân sự & Thừa kế</option>
+                            <option value="4">Phần 4: Luật Hành chính</option>
+                            <option value="5">Phần 5: Luật Hình sự</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-500 uppercase mb-1">Cấp độ khó</label>
+                        <select id="filter-level" onchange="applyPracticeFilter()" class="bg-slate-50 border border-slate-300 text-slate-800 text-sm rounded-xl px-3 py-2 font-medium focus:ring-2 focus:ring-indigo-500 outline-none">
+                            <option value="all">Tất cả cấp độ</option>
+                            <option value="1">Cấp độ 1 (Cơ bản)</option>
+                            <option value="2">Cấp độ 2 (Tổng hợp)</option>
+                            <option value="3">Cấp độ 3 (Vận dụng/Tính toán)</option>
+                        </select>
+                    </div>
+                    <div class="flex-1 min-w-[180px]">
+                        <label class="block text-[11px] font-bold text-slate-500 uppercase mb-1">Tìm kiếm nhanh</label>
+                        <input id="filter-search" oninput="applyPracticeFilter()" type="text" placeholder="Nhập từ khóa câu hỏi..." class="w-full bg-slate-50 border border-slate-300 text-sm rounded-xl px-3 py-2 focus:ring-2 focus:ring-indigo-500 outline-none">
+                    </div>
+                </div>
+                <div class="flex items-center gap-3 self-end lg:self-center">
+                    <span class="text-xs font-semibold text-slate-500">Hiển thị: <strong id="practice-count" class="text-indigo-600 text-sm">0</strong> câu</span>
+                    <button onclick="resetPracticeProgress()" class="text-xs font-bold text-slate-500 hover:text-rose-600 border border-slate-200 hover:border-rose-300 px-3 py-1.5 rounded-lg transition whitespace-nowrap">
+                        <i class="fa-solid fa-rotate-left mr-1"></i>Làm lại
+                    </button>
+                </div>
+            </div>
+
+            <!-- Danh sách câu hỏi luyện tập -->
+            <div id="practice-container" class="space-y-4"></div>
+        </section>
+
+        <!-- ========== 3. PHÒNG THI 50 CÂU / 60 PHÚT (EXAM) ========== -->
+        <section id="tab-exam" class="tab-content hidden fade-in">
+            <!-- Màn hình chờ bắt đầu thi -->
+            <div id="exam-intro" class="bg-white rounded-3xl p-8 sm:p-12 border border-slate-200 shadow-sm text-center max-w-2xl mx-auto">
+                <div class="w-20 h-20 rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center mx-auto mb-5 text-3xl shadow-inner">
+                    <i class="fa-solid fa-file-signature"></i>
+                </div>
+                <h2 class="text-2xl font-extrabold text-slate-900 mb-2">Đề thi thử Pháp luật đại cương</h2>
+                <p class="text-slate-600 text-sm mb-6">
+                    Hệ thống sẽ tự động trộn <strong>50 câu hỏi ngẫu nhiên</strong> (nếu ngân hàng hiện tại đủ câu hoặc lấy tối đa đúng tỷ lệ ma trận chuẩn TMU). Thời gian làm bài: <strong>60 phút</strong>. Mỗi câu đúng được <strong>0,2 điểm</strong>.
+                </p>
+                <button onclick="startRandomExam()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-8 py-3.5 rounded-xl shadow-lg transition text-base">
+                    <i class="fa-solid fa-rocket mr-2"></i>Bắt đầu làm bài ngay
+                </button>
+            </div>
+
+            <!-- Màn hình đang làm bài thi -->
+            <div id="exam-active" class="hidden grid grid-cols-1 lg:grid-cols-4 gap-6">
+                <!-- Cột trái: Câu hỏi hiện tại -->
+                <div class="lg:col-span-3 space-y-4">
+                    <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-slate-100">
+                            <div class="flex items-center gap-2">
+                                <span id="exam-q-index" class="bg-indigo-600 text-white text-xs font-bold px-3 py-1 rounded-full">Câu 1 / 50</span>
+                                <span id="exam-q-part" class="bg-slate-100 text-slate-600 text-xs font-semibold px-2.5 py-1 rounded-full">Phần 1</span>
+                                <span id="exam-q-level" class="text-xs font-semibold px-2.5 py-1 rounded-full level-1">Cấp độ 1</span>
+                            </div>
+                            <span id="exam-q-origin" class="text-[11px] text-slate-400 font-medium">Mã câu: #1</span>
+                        </div>
+                        <h3 id="exam-q-text" class="text-base sm:text-lg font-bold text-slate-900 leading-relaxed mb-6"></h3>
+                        <div id="exam-q-options" class="space-y-3"></div>
+
+                        <!-- Vùng hiển thị giải thích sau khi nộp bài -->
+                        <div id="exam-q-explanation" class="hidden mt-6"></div>
+                    </div>
+
+                    <!-- Nút điều hướng câu hỏi -->
+                    <div class="flex items-center justify-between">
+                        <button onclick="prevExamQuestion()" id="btn-prev-q" class="bg-white hover:bg-slate-50 border border-slate-300 text-slate-700 font-semibold px-5 py-2.5 rounded-xl shadow-sm transition">
+                            <i class="fa-solid fa-chevron-left mr-1.5"></i> Câu trước
+                        </button>
+                        <button onclick="nextExamQuestion()" id="btn-next-q" class="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold px-5 py-2.5 rounded-xl shadow-sm transition">
+                            Câu tiếp <i class="fa-solid fa-chevron-right ml-1.5"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Cột phải: Đồng hồ & Bảng điều hướng câu hỏi -->
+                <div class="space-y-4">
+                    <div class="bg-white rounded-3xl p-5 border border-slate-200 shadow-sm sticky top-24">
+                        <!-- Đồng hồ đếm ngược -->
+                        <div class="text-center p-4 rounded-2xl bg-slate-900 text-white mb-4">
+                            <p class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold mb-1">Thời gian còn lại</p>
+                            <div id="exam-timer" class="text-3xl font-extrabold font-mono tracking-widest text-amber-400">60:00</div>
+                        </div>
+
+                        <!-- Kết quả sau khi nộp -->
+                        <div id="exam-result-box" class="hidden mb-4 p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-center">
+                            <p class="text-xs font-bold text-emerald-700 uppercase">Điểm số của bạn</p>
+                            <p id="exam-score" class="text-3xl font-extrabold text-emerald-800 my-1">0.0</p>
+                            <p id="exam-summary" class="text-xs text-emerald-700"></p>
+                        </div>
+
+                        <!-- Lưới số câu -->
+                        <p class="text-xs font-bold text-slate-500 uppercase mb-2">Danh sách câu hỏi</p>
+                        <div id="exam-palette" class="grid grid-cols-5 gap-1.5 max-h-64 overflow-y-auto pr-1 mb-4"></div>
+
+                        <button id="btn-submit-exam" onclick="confirmSubmitExam()" class="w-full bg-rose-600 hover:bg-rose-700 text-white font-bold py-3 rounded-xl shadow-md transition">
+                            <i class="fa-solid fa-paper-plane mr-1.5"></i> Nộp bài & Chấm điểm
+                        </button>
+                        <button id="btn-retry-exam" onclick="startRandomExam()" class="hidden w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 rounded-xl shadow-md transition">
+                            <i class="fa-solid fa-rotate-right mr-1.5"></i> Tạo đề thi mới
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== 4. SỔ LỖI (MISTAKE NOTEBOOK) ========== -->
+        <section id="tab-mistakes" class="tab-content hidden fade-in space-y-5">
+            <div class="bg-white rounded-3xl p-6 border border-rose-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <h2 class="text-xl font-extrabold text-rose-700 flex items-center gap-2">
+                        <i class="fa-solid fa-triangle-exclamation"></i> Sổ lỗi thông minh
+                    </h2>
+                    <p class="text-xs sm:text-sm text-slate-600 mt-1">
+                        Mọi câu bạn chọn sai ở chế độ <strong>Luyện tập</strong> hoặc <strong>Thi thử</strong> đều tự động lưu tại đây kèm giải thích chi tiết & mẹo nhớ để bạn không bao giờ sai lại.
+                    </p>
+                </div>
+                <button onclick="clearAllMistakes()" class="text-xs font-bold text-slate-500 hover:text-rose-600 border border-slate-200 hover:border-rose-300 px-4 py-2 rounded-xl transition whitespace-nowrap">
+                    <i class="fa-solid fa-trash-can mr-1.5"></i> Xóa toàn bộ sổ lỗi
+                </button>
+            </div>
+
+            <div id="mistakes-container" class="space-y-4"></div>
+        </section>
+
+        <!-- ========== 5. GIÁO TRÌNH & MẸO THI (HANDBOOK) ========== -->
+        <section id="tab-handbook" class="tab-content hidden fade-in space-y-6">
+            <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+                <h2 class="text-2xl font-extrabold text-slate-900 mb-2"><i class="fa-solid fa-graduation-cap text-indigo-600 mr-2"></i>Cẩm nang Giáo trình TMU 2021 & Mẹo nhớ 100%</h2>
+                <p class="text-sm text-slate-600 mb-6">Tổng hợp các "bẫy" trắc nghiệm kinh điển và công thức giải nhanh rút trích trực tiếp từ Giáo trình Pháp luật đại cương (Chủ biên: TS. Trần Thành Thọ - ĐH Thương mại).</p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <!-- Mẹo 1: Văn bản QPPL -->
+                    <div class="p-5 rounded-2xl bg-indigo-50/70 border border-indigo-100">
+                        <h3 class="font-bold text-indigo-900 mb-2"><i class="fa-solid fa-bolt text-amber-500 mr-2"></i>Mẹo nhớ "Ai ban hành văn bản gì?"</h3>
+                        <ul class="text-sm text-slate-700 space-y-1.5 list-disc pl-5">
+                            <li><strong>Quốc hội:</strong> Hiến pháp, Bộ luật, Luật, Nghị quyết.</li>
+                            <li><strong>UBTVQH:</strong> Pháp lệnh, Nghị quyết.</li>
+                            <li><strong>Chủ tịch nước:</strong> Lệnh, Quyết định.</li>
+                            <li><strong>Chính phủ:</strong> Nghị định (<em>Nhớ: Chính phủ ban hành Nghị định</em>).</li>
+                            <li><strong>Thủ tướng Chính phủ:</strong> Quyết định (chỉ mình Thủ tướng ra QĐ ở TW).</li>
+                            <li><strong>Bộ trưởng / Thủ trưởng cơ quan ngang Bộ:</strong> Thông tư.</li>
+                            <li><strong>HĐND các cấp:</strong> Nghị quyết • <strong>UBND các cấp:</strong> Quyết định.</li>
+                            <li><strong>Chú ý bẫy:</strong> VKSND tối cao <u>không</u> ban hành Nghị quyết (chỉ Viện trưởng ban hành Thông tư).</li>
+                        </ul>
+                    </div>
+
+                    <!-- Mẹo 2: 4 Hình thức thực hiện pháp luật -->
+                    <div class="p-5 rounded-2xl bg-emerald-50/70 border border-emerald-100">
+                        <h3 class="font-bold text-emerald-900 mb-2"><i class="fa-solid fa-key text-emerald-600 mr-2"></i>Keyword 4 hình thức thực hiện pháp luật</h3>
+                        <ul class="text-sm text-slate-700 space-y-1.5 list-disc pl-5">
+                            <li><strong>Tuân thủ PL:</strong> "Kiềm chế KHÔNG làm" điều PL <em>cấm</em>.</li>
+                            <li><strong>Thi hành (chấp hành) PL:</strong> "Chủ động LÀM" <em>nghĩa vụ bắt buộc</em>.</li>
+                            <li><strong>Sử dụng PL:</strong> "Tự do chọn làm hay không" điều PL <em>cho phép (quyền)</em>.</li>
+                            <li><strong>Áp dụng PL:</strong> Có sự tham gia của <em>Cơ quan nhà nước có thẩm quyền</em> (công chứng, chứng thực, xử phạt, xét xử...).</li>
+                        </ul>
+                    </div>
+
+                    <!-- Mẹo 3: Công thức chia thừa kế (Cấp độ 3) -->
+                    <div class="p-5 rounded-2xl bg-rose-50/70 border border-rose-100 md:col-span-2">
+                        <h3 class="font-bold text-rose-900 mb-2"><i class="fa-solid fa-calculator text-rose-600 mr-2"></i>Công thức 4 bước giải nhanh mọi bài toán Thừa kế (Phần 3 - Cấp độ 3)</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-sm mt-3">
+                            <div class="bg-white p-3.5 rounded-xl border border-rose-200">
+                                <span class="font-extrabold text-rose-600 block mb-1">Bước 1: Tìm Di sản</span>
+                                <p class="text-xs text-slate-600">Di sản = Tài sản riêng + 1/2 Tài sản chung vợ chồng (trừ mai táng phí, nợ nếu có).</p>
+                            </div>
+                            <div class="bg-white p-3.5 rounded-xl border border-rose-200">
+                                <span class="font-extrabold text-rose-600 block mb-1">Bước 2: Soi Di chúc</span>
+                                <p class="text-xs text-slate-600">Di chúc miệng quá <strong>3 tháng</strong> mà còn sống khỏe mạnh → <strong>Vô hiệu</strong> (chia theo PL). Người từ đủ 15 - dưới 18 tuổi lập di chúc phải bằng <strong>văn bản + người giám hộ đồng ý</strong>.</p>
+                            </div>
+                            <div class="bg-white p-3.5 rounded-xl border border-rose-200">
+                                <span class="font-extrabold text-rose-600 block mb-1">Bước 3: Người hưởng 2/3 suất (Đ.644)</span>
+                                <p class="text-xs text-slate-600">Gồm: <em>Vợ/chồng, cha/mẹ, con chưa thành niên (&lt;18t), con thành niên mất sức lao động</em>. Dù di chúc không cho vẫn hưởng <strong>2/3 của 1 suất chia theo PL</strong>.</p>
+                            </div>
+                            <div class="bg-white p-3.5 rounded-xl border border-rose-200">
+                                <span class="font-extrabold text-rose-600 block mb-1">Bước 4: Hàng 1 & Thế vị</span>
+                                <p class="text-xs text-slate-600">Hàng 1: Vợ/chồng, cha mẹ đẻ/nuôi, con đẻ/nuôi (<strong>KHÔNG có con dâu/rể</strong>). Con chết trước/cùng → cháu hưởng thế vị.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Hộp thoại xác nhận nộp bài (Custom Modal - Không dùng alert/confirm) -->
+    <div id="custom-modal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl text-center fade-in">
+            <div id="modal-icon" class="w-14 h-14 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center mx-auto mb-4 text-2xl">
+                <i class="fa-solid fa-circle-question"></i>
+            </div>
+            <h3 id="modal-title" class="text-lg font-extrabold text-slate-900 mb-2">Xác nhận nộp bài?</h3>
+            <p id="modal-desc" class="text-sm text-slate-600 mb-6">Bạn có chắc chắn muốn nộp bài thi ngay bây giờ?</p>
+            <div class="flex gap-3">
+                <button onclick="closeModal()" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-2.5 rounded-xl transition">Hủy</button>
+                <button id="modal-confirm-btn" class="flex-1 bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2.5 rounded-xl transition">Đồng ý</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ============================================================
+        // NGÂN HÀNG ĐẦY ĐỦ 200 CÂU HỎI CHUẨN TLAW0111 - TMU
+        // Không loại bỏ bất kỳ câu nào • Lọc theo Phần (1-5) & Cấp độ (1-3)
+        // Kèm giải thích chi tiết (Giáo trình TMU 2021), Keyword & Mẹo nhớ
+        // ============================================================
+        const QUESTIONS = [
+            // --- PHẦN 1: LÝ LUẬN VỀ NHÀ NƯỚC & BỘ MÁY NHÀ NƯỚC (Câu 1 → 23) ---
+            {
+                id: 1, part: 1, level: 1,
+                q: "Nội dung nào sau đây không phải là đặc điểm của Nhà nước:",
+                options: [
+                    "A. Nhà nước ban hành pháp luật",
+                    "B. Nhà nước quy định và thực hiện việc thu các loại thuế",
+                    "C. Nhà nước có chủ quyền quốc gia",
+                    "D. Nhà nước là tổ chức được hình thành trên cơ sở tự nguyện của cán bộ, công chức"
+                ],
+                ans: "D",
+                explain: "Theo Giáo trình TMU, Nhà nước có 5 đặc điểm cơ bản (quyền lực công cộng đặc biệt, chủ quyền quốc gia, lãnh thổ, thuế, pháp luật). Nhà nước không hình thành trên cơ sở tự nguyện.",
+                keyword: "không phải đặc điểm • tự nguyện",
+                tip: "Thấy chữ 'tự nguyện' gắn với Nhà nước là loại ngay!"
+            },
+            {
+                id: 2, part: 1, level: 1,
+                q: "Cơ quan hành chính nhà nước cao nhất trong bộ máy Nhà nước Cộng hòa Xã hội chủ nghĩa Việt Nam là:",
+                options: ["A. Tòa án nhân dân tối cao.", "B. Viện Kiểm sát nhân dân tối cao.", "C. Chính phủ.", "D. Quốc hội."],
+                ans: "C",
+                explain: "Theo Điều 94 Hiến pháp 2013, Chính phủ là cơ quan hành chính nhà nước cao nhất của nước CHXHCN Việt Nam.",
+                keyword: "hành chính • cao nhất",
+                tip: "Quyền lực cao nhất = Quốc hội | Hành chính cao nhất = Chính phủ."
+            },
+            {
+                id: 3, part: 1, level: 1,
+                q: "Hình thức chính thể của nhà nước XHCN là:",
+                options: ["A. Chính thể cộng hòa dân chủ.", "B. Chính thể quân chủ tuyệt đối.", "C. Chính thể cộng hòa quý tộc.", "D. Chính thể quân chủ hạn chế."],
+                ans: "A",
+                explain: "Mọi nhà nước XHCN đều có hình thức chính thể là cộng hòa dân chủ.",
+                keyword: "chính thể • XHCN",
+                tip: "XHCN là của dân → Cộng hòa DÂN CHỦ."
+            },
+            {
+                id: 4, part: 1, level: 1,
+                q: "Chức năng của nhà nước là:",
+                options: [
+                    "A. Chức năng đối ngoại.",
+                    "B. Phát triển kinh tế và ổn định trật tự xã hội.",
+                    "C. Những phương diện hoạt động cơ bản của nhà nước.",
+                    "D. Chức năng đối nội."
+                ],
+                ans: "C",
+                explain: "Chức năng của nhà nước là những phương diện hoạt động chủ yếu (cơ bản) của nhà nước phản ánh bản chất nhà nước.",
+                keyword: "chức năng • phương diện hoạt động",
+                tip: "Định nghĩa bao quát nhất luôn thắng."
+            },
+            {
+                id: 5, part: 1, level: 1,
+                q: "Trong chính thể cộng hòa dân chủ:",
+                options: [
+                    "A. Quyền lực tối cao của nhà nước tập trung một phần trong tay người đứng đầu nhà nước",
+                    "B. Mọi công dân đủ điều kiện pháp luật quy định có quyền bầu cử để lập ra cơ quan quyền lực nhà nước cao nhất.",
+                    "C. Người đứng đầu nhà nước có quyền lực vô hạn.",
+                    "D. Chỉ tầng lớp quý tộc mới có quyền bầu cử để lập ra cơ quan quyền lực nhà nước cao nhất."
+                ],
+                ans: "B",
+                explain: "Đặc trưng của chính thể cộng hòa dân chủ là quyền bầu cử thuộc về mọi công dân đủ điều kiện luật định.",
+                keyword: "cộng hòa dân chủ • bầu cử",
+                tip: "Dân chủ = mọi công dân đủ điều kiện đều được bầu cử."
+            },
+            {
+                id: 6, part: 1, level: 1,
+                q: "Hình thức nhà nước bao gồm:",
+                options: [
+                    "A. Hình thức chính thể, hình thức cấu trúc nhà nước và chế độ chính trị",
+                    "B. Hình thức chính thể, hình thức cấu trúc nhà nước và chế độ kinh tế xã hội",
+                    "C. Hình thức chuyên chính, hình thức cấu trúc nhà nước và chế độ kinh tế - xã hội",
+                    "D. Hình thức chuyên chính, hình thức cấu trúc nhà nước và chế độ chính trị"
+                ],
+                ans: "A",
+                explain: "Hình thức nhà nước gồm 3 yếu tố: Hình thức chính thể, Hình thức cấu trúc nhà nước và Chế độ chính trị.",
+                keyword: "hình thức nhà nước",
+                tip: "Mẹo 3 chữ C: Chính thể - Cấu trúc - Chính trị."
+            },
+            {
+                id: 7, part: 1, level: 1,
+                q: "Đặc tính nào thể hiện bản chất của nhà nước:",
+                options: ["A. Tính văn minh", "B. Tính công bằng", "C. Tính xã hội", "D. Tính dân chủ"],
+                ans: "C",
+                explain: "Bản chất của nhà nước gồm 2 mặt: Tính giai cấp và Tính xã hội.",
+                keyword: "bản chất nhà nước",
+                tip: "Bản chất NN = Giai cấp + Xã hội."
+            },
+            {
+                id: 8, part: 1, level: 1,
+                q: "Cơ quan nào sau đây là cơ quan hành chính của nước Cộng hòa xã hội chủ nghĩa Việt Nam:",
+                options: ["A. Viện kiểm sát nhân dân", "B. Ủy ban nhân dân", "C. Tòa án nhân dân", "D. Hội đồng nhân dân"],
+                ans: "B",
+                explain: "Ở trung ương là Chính phủ, ở địa phương là UBND các cấp là cơ quan hành chính nhà nước.",
+                keyword: "cơ quan hành chính",
+                tip: "Hành chính = Chính phủ + UBND."
+            },
+            {
+                id: 9, part: 1, level: 1,
+                q: "Lịch sử xã hội loài người đã tồn tại 4 kiểu nhà nước, là:",
+                options: [
+                    "A. Chủ nô, phong kiến, tư sản, XHCN",
+                    "B. Chủ nô, phong kiến, tư hữu, XHCN",
+                    "C. Chủ nô, chiếm hữu nô lệ, tư bản, XHCN",
+                    "D. Địa chủ, nông nô, phong kiến, tư bản, XHCN"
+                ],
+                ans: "A",
+                explain: "4 kiểu nhà nước tương ứng với 4 hình thái KT-XH có giai cấp: Chủ nô, Phong kiến, Tư sản, XHCN.",
+                keyword: "4 kiểu nhà nước",
+                tip: "Chủ - Phong - Tư - Xã."
+            },
+            {
+                id: 10, part: 1, level: 1,
+                q: "Cơ quan nào sau đây là cơ quan quyền lực nhà nước:",
+                options: ["A. Viện kiểm sát nhân dân", "B. Chính phủ", "C. Toà án nhân dân", "D. Quốc hội"],
+                ans: "D",
+                explain: "Cơ quan quyền lực nhà nước gồm Quốc hội (trung ương) và HĐND các cấp (địa phương).",
+                keyword: "cơ quan quyền lực",
+                tip: "Quyền lực = Quốc hội + HĐND."
+            },
+            {
+                id: 11, part: 1, level: 1,
+                q: "Chức năng của nhà nước bao gồm:",
+                options: [
+                    "A. Chức năng đối nội và chức năng đối ngoại",
+                    "B. Chức năng phát triển kinh tế xã hội và bảo vệ an ninh trật tự xã hội",
+                    "C. Chức năng bảo vệ tổ quốc và phát triển quan hệ ngoại giao",
+                    "D. Chức năng phát triển kinh tế và đàn áp tư tưởng"
+                ],
+                ans: "A",
+                explain: "Căn cứ vào phạm vi hoạt động, chức năng nhà nước chia thành chức năng đối nội và chức năng đối ngoại.",
+                keyword: "chức năng nhà nước",
+                tip: "2 chức năng lớn: Đối nội & Đối ngoại."
+            },
+            {
+                id: 12, part: 1, level: 1,
+                q: "Nguồn gốc ra đời của nhà nước là:",
+                options: [
+                    "A. Sự xuất hiện chế độ tư hữu và phân hóa giai cấp",
+                    "B. Ý chí của giai cấp thống trị",
+                    "C. Sự thỏa thuận của mọi giai cấp trong xã hội",
+                    "D. Sự xuất hiện chế độ tư hữu"
+                ],
+                ans: "A",
+                explain: "Theo học thuyết Mác - Lênin, nhà nước ra đời do 2 tiền đề: kinh tế (tư hữu) và xã hội (phân hóa giai cấp).",
+                keyword: "nguồn gốc nhà nước",
+                tip: "Phải đủ cả Kinh tế (tư hữu) + Xã hội (giai cấp)."
+            },
+            {
+                id: 13, part: 1, level: 1,
+                q: "Hệ thống cơ quan xét xử gồm:",
+                options: [
+                    "A. Tòa án nhân dân, Viện kiểm sát nhân dân",
+                    "B. Tòa án nhân dân",
+                    "C. Tòa án nhân dân, Cơ quan công an",
+                    "D. Tất cả các phương án trên đều sai"
+                ],
+                ans: "B",
+                explain: "Chỉ Tòa án nhân dân mới thực hiện quyền xét xử.",
+                keyword: "xét xử",
+                tip: "Xét xử = duy nhất Tòa án nhân dân."
+            },
+            {
+                id: 14, part: 1, level: 1,
+                q: "Hình thức chính thể của nhà nước bao gồm:",
+                options: [
+                    "A. Hình thức cấu trúc và chế độ chính trị",
+                    "B. Chính thể quân chủ và chính thể cộng hòa",
+                    "C. Chính thể quân chủ và chế độ chính trị",
+                    "D. Chính thể quân chủ và chính thể cộng hòa dân chủ"
+                ],
+                ans: "B",
+                explain: "Hình thức chính thể có 2 dạng cơ bản: Chính thể quân chủ và Chính thể cộng hòa.",
+                keyword: "hình thức chính thể",
+                tip: "Quân chủ & Cộng hòa."
+            },
+            {
+                id: 15, part: 1, level: 1,
+                q: "Cơ quan quyền lực của nhà nước CHXHCN Việt Nam bao gồm:",
+                options: [
+                    "A. Quốc hội và hội đồng nhân dân các cấp",
+                    "B. Quốc hội và Chính phủ",
+                    "C. Quốc hội và Tòa án nhân dân",
+                    "D. Quốc hội, Chính phủ và Tòa án nhân dân"
+                ],
+                ans: "A",
+                explain: "Hệ thống cơ quan quyền lực nhà nước gồm Quốc hội ở TW và HĐND các cấp ở địa phương.",
+                keyword: "cơ quan quyền lực NN",
+                tip: "Quyền lực = Quốc hội + HĐND."
+            },
+            {
+                id: 16, part: 1, level: 2,
+                q: "Cơ quan thường trực của Quốc hội là:",
+                options: ["A. Ủy ban thường vụ Quốc hội", "B. Ủy ban pháp luật của Quốc hội", "C. Hội đồng dân tộc", "D. Cả ba phương án trên đều đúng"],
+                ans: "A",
+                explain: "Ủy ban thường vụ Quốc hội là cơ quan thường trực của Quốc hội (Điều 73 Hiến pháp 2013).",
+                keyword: "thường trực Quốc hội",
+                tip: "Thường trực = Thường vụ."
+            },
+            {
+                id: 17, part: 1, level: 2,
+                q: "Khẳng định nào sau đây là đúng:",
+                options: [
+                    "A. Tỉnh chia thành huyện, thành phố thuộc tỉnh và thị xã",
+                    "B. Thành phố trực thuộc trung ương chia thành quận, huyện",
+                    "C. Quận chia thành phường và xã",
+                    "D. Huyện chia thành xã"
+                ],
+                ans: "A",
+                explain: "Theo phân chia đơn vị hành chính (Hiến pháp 2013 & Giáo trình TMU 2021), tỉnh chia thành huyện, thị xã và thành phố thuộc tỉnh.",
+                keyword: "đơn vị hành chính • tỉnh",
+                tip: "Phương án A đầy đủ nhất cho cấp tỉnh."
+            },
+            {
+                id: 18, part: 1, level: 2,
+                q: "Phương án nào sau đây thể hiện tính giai cấp của nhà nước:",
+                options: [
+                    "A. Nhà nước là một bộ máy trấn áp giai cấp.",
+                    "B. Nhà nước là một bộ máy để duy trì sự thống trị của giai cấp này đối với những giai cấp khác",
+                    "C. Nhà nước ra đời là sản phẩm của xã hội có giai cấp",
+                    "D. Cả ba phương án trên đều đúng"
+                ],
+                ans: "D",
+                explain: "Cả 3 nội dung đều phản ánh đúng bản chất giai cấp của nhà nước.",
+                keyword: "tính giai cấp",
+                tip: "Đúng cả 3 phương án → chọn D."
+            },
+            {
+                id: 19, part: 1, level: 2,
+                q: "Đảng Cộng sản Việt Nam là thiết chế thuộc:",
+                options: ["A. Hệ thống chính trị", "B. Hệ thống cơ quan quyền lực nhà nước", "C. Hệ thống cơ quan quản lý nhà nước", "D. Tất cả các phương án trên đều đúng"],
+                ans: "A",
+                explain: "Đảng Cộng sản Việt Nam là tổ chức chính trị lãnh đạo, thuộc Hệ thống chính trị chứ không phải cơ quan nhà nước.",
+                keyword: "Đảng Cộng sản",
+                tip: "Đảng thuộc Hệ thống chính trị."
+            },
+            {
+                id: 20, part: 1, level: 2,
+                q: "Cơ quan nào sau đây là cơ quan tư pháp:",
+                options: ["A. Thanh tra Chính phủ", "B. Bộ Công an", "C. Bộ Tư pháp", "D. Viện kiểm sát nhân dân"],
+                ans: "D",
+                explain: "Cơ quan tư pháp gồm Tòa án nhân dân và Viện kiểm sát nhân dân. Bộ Tư pháp là cơ quan hành pháp.",
+                keyword: "cơ quan tư pháp",
+                tip: "Tư pháp = Tòa án & VKSND."
+            },
+            {
+                id: 21, part: 1, level: 2,
+                q: "Nhà nước là:",
+                options: [
+                    "A. Một tổ chức chính trị, một bộ máy có chức năng cưỡng chế và quản lý xã hội",
+                    "B. Một tổ chức đặc biệt của quyền lực chính trị, một bộ máy có chức năng cưỡng chế",
+                    "C. Một tổ chức đặc biệt của quyền lực chính trị, một bộ máy có chức năng quản lý xã hội",
+                    "D. Một tổ chức đặc biệt của quyền lực chính trị, một bộ máy có chức năng cưỡng chế và quản lý xã hội"
+                ],
+                ans: "D",
+                explain: "Định nghĩa đầy đủ nhất của Mác-Lênin về nhà nước là tổ chức đặc biệt của quyền lực chính trị, có cả chức năng cưỡng chế và quản lý xã hội.",
+                keyword: "định nghĩa nhà nước",
+                tip: "Đủ 3 ý: Tổ chức đặc biệt + Cưỡng chế + Quản lý xã hội."
+            },
+            {
+                id: 22, part: 1, level: 2,
+                q: "Chủ quyền quốc gia là:",
+                options: [
+                    "A. Quyền độc lập tự quyết của quốc gia trong lĩnh vực đối nội",
+                    "B. Quyền độc lập tự quyết của quốc gia trong lĩnh vực đối ngoại",
+                    "C. Quyền độc lập tự quyết của quốc gia trong vùng lãnh thổ quốc gia",
+                    "D. Cả ba phương án trên đều đúng"
+                ],
+                ans: "D",
+                explain: "Chủ quyền quốc gia thể hiện trên cả 3 mặt đối nội, đối ngoại và lãnh thổ.",
+                keyword: "chủ quyền quốc gia",
+                tip: "Cả 3 mặt → chọn D."
+            },
+            {
+                id: 23, part: 1, level: 2,
+                q: "Ủy ban thường vụ Quốc hội là:",
+                options: [
+                    "A. Cơ quan quyền lực nhà nước cao nhất",
+                    "B. Cơ quan chấp hành của Quốc hội",
+                    "C. Cơ quan thường trực của Quốc hội",
+                    "D. Cơ quan giám sát Quốc hội"
+                ],
+                ans: "C",
+                explain: "Ủy ban thường vụ Quốc hội là cơ quan thường trực của Quốc hội.",
+                keyword: "UBTVQH",
+                tip: "Thường vụ = Thường trực."
+            },
+
+            // --- PHẦN 2: LÝ LUẬN VỀ PHÁP LUẬT, QPPL, QHPL, VPPL & TNPL (Câu 24 → 87) ---
+            {
+                id: 24, part: 2, level: 1,
+                q: "Văn bản nào có hiệu lực pháp lý cao nhất trong hệ thống văn bản quy phạm pháp luật nước ta:",
+                options: ["A. Hiến pháp.", "B. Điều ước quốc tế.", "C. Luật.", "D. Nghị quyết của Quốc hội."],
+                ans: "A",
+                explain: "Hiến pháp là đạo luật gốc có hiệu lực pháp lý cao nhất.",
+                keyword: "hiệu lực cao nhất",
+                tip: "Hiến pháp đứng đầu tháp pháp lý."
+            },
+            {
+                id: 25, part: 2, level: 1,
+                q: "Cấu trúc của hệ thống pháp luật gồm:",
+                options: [
+                    "A. Quy phạm pháp luật và chế định pháp luật.",
+                    "B. Giả định, quy định, chế tài, chế định pháp luật, ngành luật.",
+                    "C. Chế định pháp luật và ngành luật.",
+                    "D. Quy phạm pháp luật, chế định pháp luật, ngành luật."
+                ],
+                ans: "D",
+                explain: "Cấu trúc bên trong của hệ thống pháp luật gồm: QPPL → Chế định pháp luật → Ngành luật.",
+                keyword: "cấu trúc hệ thống pháp luật",
+                tip: "Tế bào (QPPL) → Mô (Chế định) → Cơ quan (Ngành luật)."
+            },
+            {
+                id: 26, part: 2, level: 1,
+                q: "Chấp hành pháp luật là:",
+                options: [
+                    "A. Chủ thể pháp luật buộc thực hiện những nghĩa vụ mà pháp luật yêu cầu bằng hành động cụ thể.",
+                    "B. Chủ thể pháp luật kiềm chế không thực hiện những gì mà pháp luật ngăn cấm.",
+                    "C. Chủ thể pháp luật thực hiện quyền mà pháp luật cho phép.",
+                    "D. Cơ quan nhà nước áp dụng pháp luật để giải quyết các quan hệ pháp luật phát sinh trong xã hội."
+                ],
+                ans: "A",
+                explain: "Chấp hành (thi hành) pháp luật là thực hiện nghĩa vụ bắt buộc bằng hành động tích cực.",
+                keyword: "chấp hành • nghĩa vụ",
+                tip: "Chấp hành = NGHĨA VỤ."
+            },
+            {
+                id: 27, part: 2, level: 1,
+                q: "Sử dụng pháp luật là:",
+                options: [
+                    "A. Chủ thể pháp luật buộc thực hiện những nghĩa vụ mà pháp luật yêu cầu.",
+                    "B. Chủ thể pháp luật chủ động thực hiện quyền của mình theo quy định của pháp luật.",
+                    "C. Chủ thể pháp luật kiềm chế không thực hiện những gì mà pháp luật ngăn cấm.",
+                    "D. Cơ quan nhà nước sử dụng pháp luật để giải quyết các quan hệ pháp luật phát sinh trong xã hội."
+                ],
+                ans: "B",
+                explain: "Sử dụng pháp luật là chủ thể chủ động thực hiện QUYỀN mà pháp luật cho phép.",
+                keyword: "sử dụng • quyền",
+                tip: "Sử dụng = QUYỀN."
+            },
+            {
+                id: 28, part: 2, level: 1,
+                q: "Năng lực chủ thể của quan hệ pháp luật bao gồm:",
+                options: [
+                    "A. Năng lực pháp luật, năng lực hành vi và năng lực nhận thức",
+                    "B. Năng lực pháp luật và năng lực hành vi",
+                    "C. Năng lực hành vi và năng lực nhận thức",
+                    "D. Năng lực pháp luật và năng lực nhận thức"
+                ],
+                ans: "B",
+                explain: "Năng lực chủ thể gồm đúng 2 yếu tố: Năng lực pháp luật và Năng lực hành vi.",
+                keyword: "năng lực chủ thể",
+                tip: "Pháp luật + Hành vi."
+            },
+            {
+                id: 29, part: 2, level: 1,
+                q: "Cấu thành của quy phạm pháp luật bao gồm:",
+                options: [
+                    "A. Mặt chủ quan, mặt khách quan",
+                    "B. Chủ thể, khách thể",
+                    "C. Giả định, quy định, chế tài",
+                    "D. Mặt khách thể và mặt chủ quan"
+                ],
+                ans: "C",
+                explain: "Cấu thành QPPL gồm 3 bộ phận: Giả định, Quy định, Chế tài.",
+                keyword: "cấu thành QPPL",
+                tip: "Giả - Quy - Chế."
+            },
+            {
+                id: 30, part: 2, level: 1,
+                q: "Có các loại chế tài của quy phạm pháp luật sau đây:",
+                options: [
+                    "A. Chế tài hình sự, chế tài dân sự, chế tài hành chính, chế tài kỷ luật",
+                    "B. Chế tài hình sự, chế tài dân sự, chế tài tài chính, chế tài hành chính",
+                    "C. Chế tài hình sự, chế tài dân sự, chế tài tài chính, chế tài kỷ luật",
+                    "D. Chế tài hình sự, chế tài dân sự, chế tài thương mại, chế tài kỷ luật"
+                ],
+                ans: "A",
+                explain: "Có 4 loại chế tài: Hình sự, Dân sự, Hành chính, Kỷ luật.",
+                keyword: "4 loại chế tài",
+                tip: "Hình - Dân - Hành - Kỷ."
+            },
+            {
+                id: 31, part: 2, level: 1,
+                q: "Trong số các văn bản sau, văn bản nào là văn bản quy phạm pháp luật:",
+                options: ["A. Thông báo", "B. Lệnh", "C. Công văn", "D. Bản tuyên ngôn"],
+                ans: "B",
+                explain: "Lệnh (của Chủ tịch nước) là văn bản quy phạm pháp luật. Thông báo, công văn chỉ là văn bản hành chính thông thường.",
+                keyword: "văn bản QPPL • Lệnh",
+                tip: "Lệnh của Chủ tịch nước là VBQPPL."
+            },
+            {
+                id: 32, part: 2, level: 1,
+                q: "Căn cứ làm phát sinh, thay đổi, chấm dứt quan hệ pháp luật:",
+                options: ["A. Quy phạm pháp luật", "B. Năng lực chủ thể", "C. Sự kiện pháp lý", "D. Cả ba phương án trên"],
+                ans: "D",
+                explain: "Để QHPL phát sinh/thay đổi/chấm dứt cần đủ cả 3 điều kiện: QPPL, năng lực chủ thể và sự kiện pháp lý.",
+                keyword: "căn cứ phát sinh QHPL",
+                tip: "Đủ 3 yếu tố → chọn D."
+            },
+            {
+                id: 33, part: 2, level: 1,
+                q: "Quan hệ pháp luật là quan hệ xã hội được điều chỉnh bởi:",
+                options: ["A. Quy phạm tôn giáo", "B. Quy phạm xã hội", "C. Quy phạm đạo đức", "D. Cả 3 phương án trên đều sai"],
+                ans: "D",
+                explain: "Quan hệ pháp luật là quan hệ xã hội được điều chỉnh bởi QUY PHẠM PHÁP LUẬT.",
+                keyword: "điều chỉnh QHPL",
+                tip: "Không thấy 'quy phạm pháp luật' → chọn D."
+            },
+            {
+                id: 34, part: 2, level: 1,
+                q: "Cấu thành của quan hệ pháp luật bao gồm:",
+                options: [
+                    "A. Chủ thể, khách thể và nội dung",
+                    "B. Chủ thể, khách thể, mặt khách quan và mặt chủ quan",
+                    "C. Chủ thể, khách thể, quyền và nghĩa vụ của chủ thể",
+                    "D. Chủ thể, khách thể, mặt khách quan, mặt chủ quan, quyền và nghĩa vụ của chủ thể"
+                ],
+                ans: "A",
+                explain: "Cấu thành QHPL gồm: Chủ thể, Khách thể và Nội dung.",
+                keyword: "cấu thành QHPL",
+                tip: "Chủ - Khách - Nội."
+            },
+            {
+                id: 35, part: 2, level: 1,
+                q: "Việc Ủy ban nhân cấp xã chứng thực sơ yếu lý lịch tự thuật là hình thức thực hiện pháp luật nào:",
+                options: ["A. Tuân thủ pháp luật", "B. Thi hành pháp luật", "C. Áp dụng pháp luật", "D. Sử dụng pháp luật"],
+                ans: "C",
+                explain: "Hoạt động có sự tham gia của cơ quan nhà nước có thẩm quyền (UBND xã) là Áp dụng pháp luật.",
+                keyword: "UBND chứng thực",
+                tip: "Cơ quan NN đứng ra giải quyết → Áp dụng pháp luật."
+            },
+            {
+                id: 36, part: 2, level: 1,
+                q: "Nguồn gốc ra đời của pháp luật là:",
+                options: [
+                    "A. Sự xuất hiện chế độ tư hữu và sự đấu tranh giai cấp",
+                    "B. Nhà nước",
+                    "C. Sự thỏa thuận về ý chí của mọi giai cấp trong xã hội",
+                    "D. Nhân dân"
+                ],
+                ans: "A",
+                explain: "Nguyên nhân ra đời của pháp luật cũng giống như nhà nước: chế độ tư hữu và đấu tranh giai cấp.",
+                keyword: "nguồn gốc pháp luật",
+                tip: "Tư hữu + Đấu tranh giai cấp."
+            },
+            {
+                id: 37, part: 2, level: 1,
+                q: "Trong lịch sử loài người có các hình thức pháp luật phổ biến sau:",
+                options: [
+                    "A. Tập quán pháp, tiền lệ pháp và văn bản quy phạm pháp luật",
+                    "B. Tập quán pháp và văn bản quy phạm pháp luật",
+                    "C. Tập quán pháp và tiền lệ pháp",
+                    "D. Tiền lệ pháp và văn bản quy phạm pháp luật"
+                ],
+                ans: "A",
+                explain: "3 hình thức pháp luật phổ biến: Tập quán pháp, Tiền lệ pháp và Văn bản QPPL.",
+                keyword: "3 hình thức pháp luật",
+                tip: "Tập quán - Tiền lệ - Văn bản QPPL."
+            },
+            {
+                id: 38, part: 2, level: 1,
+                q: "Chế tài có các loại sau:",
+                options: [
+                    "A. Chế tài hình sự, chế tài hành chính, chế tài kỷ luật và chế tài dân sự",
+                    "B. Chế tài hình sự và chế tài hành chính",
+                    "C. Chế tài hình sự, chế tài hành chính và chế tài dân sự",
+                    "D. Chế tài hình sự, chế tài hành chính, chế tài kỷ luật, chế tài dân sự và chế tài bắt buộc"
+                ],
+                ans: "A",
+                explain: "4 loại chế tài cơ bản: hình sự, hành chính, kỷ luật, dân sự.",
+                keyword: "các loại chế tài",
+                tip: "Hình - Hành - Kỷ - Dân."
+            },
+            {
+                id: 39, part: 2, level: 1,
+                q: "Văn bản quy phạm pháp luật nào sau đây do Quốc hội ban hành:",
+                options: ["A. Pháp lệnh", "B. Luật", "C. Nghị định", "D. Cả ba phương án trên"],
+                ans: "B",
+                explain: "Quốc hội ban hành Hiến pháp, Bộ luật, Luật, Nghị quyết.",
+                keyword: "Quốc hội ban hành",
+                tip: "Luật = Quốc hội."
+            },
+            {
+                id: 40, part: 2, level: 1,
+                q: "Các hình thức thực hiện pháp luật bao gồm:",
+                options: [
+                    "A. Tuân thủ pháp luật và thi hành pháp luật",
+                    "B. Tuân thủ pháp luật, thi hành pháp luật, sử dụng pháp luật và áp dụng pháp luật",
+                    "C. Tuân thủ pháp luật và áp dụng pháp luật",
+                    "D. Tuân thủ pháp luật, thực hiện pháp luật, sử dụng pháp luật và áp dụng pháp luật"
+                ],
+                ans: "B",
+                explain: "Có 4 hình thức thực hiện pháp luật: Tuân thủ, Thi hành, Sử dụng, Áp dụng.",
+                keyword: "4 hình thức thực hiện PL",
+                tip: "Tuân - Thi - Sử - Áp."
+            },
+            {
+                id: 41, part: 2, level: 1,
+                q: "Nhà nước chỉ bảo đảm thực hiện quy phạm nào sau đây:",
+                options: ["A. Quy phạm chính trị", "B. Quy phạm đạo đức", "C. Quy phạm pháp luật", "D. Quy phạm tôn giáo"],
+                ans: "C",
+                explain: "Chỉ duy nhất Quy phạm pháp luật được Nhà nước bảo đảm thực hiện bằng sức mạnh cưỡng chế.",
+                keyword: "nhà nước bảo đảm",
+                tip: "Cứ nhắc đến NN bảo đảm → Quy phạm pháp luật."
+            },
+            {
+                id: 42, part: 2, level: 1,
+                q: "Cấu thành của vi phạm pháp luật bao gồm:",
+                options: [
+                    "A. Chủ thể, khách thể",
+                    "B. Mặt chủ quan, mặt khách quan",
+                    "C. Mặt khách quan, mặt chủ quan, chủ thể, khách thể",
+                    "D. Giả định, quy định, chế tài"
+                ],
+                ans: "C",
+                explain: "Cấu thành VPPL gồm 4 yếu tố: Mặt khách quan, mặt chủ quan, chủ thể, khách thể.",
+                keyword: "cấu thành VPPL",
+                tip: "4 yếu tố đầy đủ."
+            },
+            {
+                id: 43, part: 2, level: 1,
+                q: "Văn bản quy phạm pháp luật nào sau đây do Ủy ban Thường vụ Quốc hội ban hành:",
+                options: ["A. Nghị định", "B. Chỉ thị", "C. Luật", "D. Pháp lệnh"],
+                ans: "D",
+                explain: "UBTVQH ban hành Pháp lệnh và Nghị quyết.",
+                keyword: "UBTVQH ban hành",
+                tip: "UBTVQH = Pháp lệnh."
+            },
+            {
+                id: 44, part: 2, level: 1,
+                q: "Chế tài của quy phạm pháp luật bao gồm:",
+                options: [
+                    "A. Chế tài hình sự, dân sự, hành chính, kỉ luật",
+                    "B. Chế tài hình sự, dân sự, tài chính, kỉ luật",
+                    "C. Chế tài hình sự, kỉ luật",
+                    "D. Chế tài hình sự, dân sự"
+                ],
+                ans: "A",
+                explain: "4 loại chế tài: hình sự, dân sự, hành chính, kỷ luật.",
+                keyword: "chế tài QPPL",
+                tip: "Hình - Dân - Hành - Kỷ."
+            },
+            {
+                id: 45, part: 2, level: 1,
+                q: "Tuấn đi vào đường ngược chiều bị Công an xử phạt cảnh cáo, do đó có thể xác định:",
+                options: [
+                    "A. Tuấn bị áp dụng chế tài kỷ luật",
+                    "B. Tuấn bị áp dụng chế tài hành chính",
+                    "C. Tuấn bị áp dụng hình phạt",
+                    "D. Tuấn bị áp dụng chế tài dân sự"
+                ],
+                ans: "B",
+                explain: "Xử phạt vi phạm giao thông là áp dụng chế tài hành chính.",
+                keyword: "đi ngược chiều • Công an phạt",
+                tip: "Giao thông = Hành chính."
+            },
+            {
+                id: 46, part: 2, level: 1,
+                q: "Yếu tố nào sau đây thuộc mặt khách quan của vi phạm pháp luật:",
+                options: ["A. Lỗi", "B. Hành vi", "C. Động cơ", "D. Cả 3 phương án trên đều đúng"],
+                ans: "B",
+                explain: "Hành vi là yếu tố biểu hiện ra bên ngoài thuộc mặt khách quan.",
+                keyword: "mặt khách quan",
+                tip: "Khách quan = Hành vi, hậu quả."
+            },
+            {
+                id: 47, part: 2, level: 1,
+                q: "Luật Trọng tài Thương mại 2010 do cơ quan nào ban hành:",
+                options: ["A. Chủ tịch nước", "B. Ủy ban Thường vụ Quốc hội", "C. Quốc hội", "D. Chính phủ"],
+                ans: "C",
+                explain: "Tất cả các đạo luật/bộ luật đều do Quốc hội ban hành.",
+                keyword: "Luật • ban hành",
+                tip: "Thấy chữ 'Luật' ở đầu → Quốc hội."
+            },
+            {
+                id: 48, part: 2, level: 1,
+                q: "Chủ tịch nước có quyền ban hành:",
+                options: ["A. Pháp lệnh, quyết định", "B. Lệnh, pháp lệnh", "C. Lệnh, quyết định", "D. Pháp lệnh, lệnh, quyết định"],
+                ans: "C",
+                explain: "Chủ tịch nước ban hành Lệnh và Quyết định.",
+                keyword: "Chủ tịch nước ban hành",
+                tip: "Chủ tịch nước = Lệnh, Quyết định."
+            },
+            {
+                id: 49, part: 2, level: 2,
+                q: "Hành vi gây thiệt hại được thực hiện bởi một người điên không phải là vi phạm pháp luật, vì:",
+                options: [
+                    "A. Hành vi đó không trái pháp luật.",
+                    "B. Hành vi đó không nguy hiểm cho xã hội.",
+                    "C. Người thực hiện hành vi không có lỗi.",
+                    "D. Cả ba phương án trên đều đúng."
+                ],
+                ans: "C",
+                explain: "Người điên không có năng lực nhận thức nên không có lỗi.",
+                keyword: "người điên",
+                tip: "Không nhận thức được → không có lỗi."
+            },
+            {
+                id: 50, part: 2, level: 2,
+                q: "Khẳng định nào sau đây là sai:",
+                options: [
+                    "A. Một người chỉ phải chịu một loại trách nhiệm pháp lý đối với một hành vi nguy hiểm cho xã hội mà họ đã thực hiện.",
+                    "B. Một người có thể phải chịu trách nhiệm hành chính và trách nhiệm kỷ luật đối với một hành vi nguy hiểm cho xã hội mà họ đã thực hiện.",
+                    "C. Một người có thể phải chịu trách nhiệm hình sự và trách nhiệm kỷ luật đối với một hành vi nguy hiểm cho xã hội mà họ đã thực hiện.",
+                    "D. Một người có thể phải chịu trách nhiệm hình sự và trách nhiệm kỷ luật và trách nhiệm dân sự đối với một hành vi nguy hiểm cho xã hội mà họ đã thực hiện."
+                ],
+                ans: "A",
+                explain: "Một hành vi có thể đồng thời chịu nhiều loại trách nhiệm pháp lý (trừ hình sự và hành chính không đi cùng nhau).",
+                keyword: "khẳng định sai",
+                tip: "Chữ 'chỉ một loại' → SAI."
+            },
+            {
+                id: 51, part: 2, level: 2,
+                q: "Tuân thủ pháp luật là:",
+                options: [
+                    "A. Chủ thể pháp luật kiềm chế không thực hiện những gì mà pháp luật ngăn cấm",
+                    "B. Chủ thể pháp luật buộc thực hiện những nghĩa vụ mà pháp luật yêu cầu",
+                    "C. Chủ thể pháp luật thực hiện quyền mà pháp luật cho phép",
+                    "D. Cơ quan nhà nước sử dụng pháp luật để giải quyết những công việc cụ thể phát sinh trong xã hội"
+                ],
+                ans: "A",
+                explain: "Tuân thủ pháp luật là kiềm chế không làm những điều pháp luật cấm.",
+                keyword: "tuân thủ • ngăn cấm",
+                tip: "Tuân thủ = KHÔNG LÀM điều cấm."
+            },
+            {
+                id: 52, part: 2, level: 2,
+                q: "Quyết định xử phạt vi phạm hành chính là loại văn bản nào sau đây:",
+                options: ["A. Văn bản quy phạm pháp luật", "B. Văn bản áp dụng pháp luật", "C. Bản án của Tòa án", "D. Cả ba phương án trên đều sai"],
+                ans: "B",
+                explain: "Áp dụng 1 lần cho cá nhân/tổ chức cụ thể nên là Văn bản áp dụng pháp luật.",
+                keyword: "quyết định xử phạt",
+                tip: "Cá biệt, 1 lần = Văn bản áp dụng PL."
+            },
+            {
+                id: 53, part: 2, level: 2,
+                q: "Văn bản nào sau đây là văn bản quy phạm pháp luật:",
+                options: [
+                    "A. Quyết định xử phạt vi phạm hành chính của Ủy ban nhân dân phường Định Công đối với ông Thắng về hành vi xây dựng không phép.",
+                    "B. Tuyên ngôn độc lập, năm 1945.",
+                    "C. Lệnh của Công an tỉnh Hà Nam về việc bắt khẩn cấp và khám xét nơi ở của ông Bang.",
+                    "D. Pháp lệnh xử phạt vi phạm hành chính, năm 2002."
+                ],
+                ans: "D",
+                explain: "Pháp lệnh do UBTVQH ban hành là văn bản quy phạm pháp luật.",
+                keyword: "văn bản QPPL",
+                tip: "Pháp lệnh = VBQPPL."
+            },
+            {
+                id: 54, part: 2, level: 2,
+                q: "Hành vi trái pháp luật thể hiện dưới dạng:",
+                options: [
+                    "A. Chủ thể không thực hiện điều mà pháp luật yêu cầu",
+                    "B. Chủ thể thực hiện điều mà pháp luật cấm",
+                    "C. Chủ thể sử dụng quyền vượt quá giới hạn cho phép của pháp luật",
+                    "D. Cả ba phương án trên đều đúng"
+                ],
+                ans: "D",
+                explain: "Cả 3 dạng trên đều là biểu hiện của hành vi trái pháp luật.",
+                keyword: "hành vi trái pháp luật",
+                tip: "Cả 3 dạng đều đúng."
+            },
+            {
+                id: 55, part: 2, level: 2,
+                q: "Mặt chủ quan của vi phạm pháp luật bao gồm:",
+                options: [
+                    "A. Lỗi; động cơ mục đích.",
+                    "B. Lỗi cố ý trực tiếp; lỗi cố ý gián tiếp; lỗi vô ý vì quá tự tin; lỗi vô ý vì cẩu thả.",
+                    "C. Cá nhân hoặc tổ chức có năng lực trách nhiệm pháp lý.",
+                    "D. Hành vi trái pháp luật; sự thiệt hại về mặt xã hội; mối quan hệ nhân quả giữa hành vi nguy hiểm cho xã hội với thiệt hại thực tế."
+                ],
+                ans: "A",
+                explain: "Mặt chủ quan gồm 3 yếu tố tâm lý bên trong: Lỗi, động cơ, mục đích.",
+                keyword: "mặt chủ quan",
+                tip: "Lỗi + Động cơ + Mục đích."
+            },
+            {
+                id: 56, part: 2, level: 2,
+                q: "Khẳng định nào sau đây là đúng:",
+                options: [
+                    "A. Chủ thể thực hiện hành vi nguy hiểm cho xã hội trong trạng thái không nhận thức, không điều khiển được hành vi của mình vẫn phải chịu trách nhiệm pháp lý.",
+                    "B. Biện pháp cưỡng chế chỉ được sử dụng khi truy cứu trách nhiệm pháp lý",
+                    "C. Trách nhiệm pháp lý chỉ phát sinh khi có vi phạm pháp luật.",
+                    "D. Trách nhiệm pháp lý là chế tài của một quy phạm pháp luật."
+                ],
+                ans: "C",
+                explain: "Vi phạm pháp luật là cơ sở duy nhất để phát sinh trách nhiệm pháp lý.",
+                keyword: "trách nhiệm pháp lý",
+                tip: "Có VPPL mới có TNPL."
+            },
+            {
+                id: 57, part: 2, level: 2,
+                q: "Khẳng định nào sau đây là sai:",
+                options: [
+                    "A. Nhà nước bảo đảm thực hiện đối với văn bản quy phạm pháp luật.",
+                    "B. Nhà nước bảo đảm thực hiện đối với các mệnh lệnh của người có thẩm quyền.",
+                    "C. Nhà nước chỉ bảo đảm thực hiện đối với văn bản quy phạm pháp luật.",
+                    "D. Nhà nước bảo đảm thực hiện đối với văn bản áp dụng pháp luật."
+                ],
+                ans: "C",
+                explain: "Nhà nước bảo đảm thực hiện cả VBQPPL lẫn văn bản áp dụng pháp luật và mệnh lệnh hợp pháp.",
+                keyword: "khẳng định sai",
+                tip: "Chữ 'chỉ' ở C → SAI."
+            },
+            {
+                id: 58, part: 2, level: 2,
+                q: "Loại chế tài nào đã được áp dụng khi cơ quan có thẩm quyền buộc tiêu hủy số gia cầm bị bệnh mà ông Cần vận chuyển:",
+                options: ["A. Dân sự", "B. Hình sự", "C. Kỷ luật", "D. Hành chính"],
+                ans: "D",
+                explain: "Buộc tiêu hủy hàng hóa/gia cầm gây hại sức khỏe cộng đồng là biện pháp khắc phục hậu quả trong xử phạt hành chính.",
+                keyword: "tiêu hủy gia cầm bệnh",
+                tip: "Biện pháp khắc phục hậu quả = Hành chính."
+            },
+            {
+                id: 59, part: 2, level: 2,
+                q: "Năng lực hành vi của chủ thể được đánh giá qua những yếu tố nào sau đây:",
+                options: ["A. Tuổi và trí tuệ của chủ thể.", "B. Sự tự do ý chí.", "C. Tuổi của chủ thể.", "D. Trí tuệ của chủ thể."],
+                ans: "A",
+                explain: "Năng lực hành vi phụ thuộc vào độ tuổi và khả năng nhận thức (trí tuệ).",
+                keyword: "năng lực hành vi",
+                tip: "Tuổi + Trí tuệ."
+            },
+            {
+                id: 60, part: 2, level: 2,
+                q: "Cơ quan nào sau đây không ban hành văn bản quy phạm pháp luật là Nghị quyết:",
+                options: ["A. Hội đồng thẩm phán Tòa án nhân dân tối cao", "B. Ủy ban thường vụ Quốc hội", "C. Viện kiểm sát nhân dân tối cao", "D. Hội đồng nhân dân xã"],
+                ans: "C",
+                explain: "VKSND tối cao không ban hành Nghị quyết (chỉ Viện trưởng ban hành Thông tư).",
+                keyword: "không ban hành Nghị quyết",
+                tip: "VKSND tối cao → KHÔNG ra Nghị quyết."
+            },
+            {
+                id: 61, part: 2, level: 2,
+                q: "Tùng là bác sỹ bệnh viện. Trong ca trực của Tùng, vào lúc 8 giờ có bệnh nhân bị tai nạn xe máy cần phải phẫu thuật ngay. Mặc dù đã nắm được tình hình nhưng do có mâu thuẫn từ trước với bệnh nhân nên Tùng từ chối tiến hành phẫu thuật, hậu quả là bệnh nhân bị chết do không được cấp cứu kịp thời. Xác định hình thức lỗi của Tùng:",
+                options: ["A. Lỗi vô ý vì quá tự tin", "B. Lỗi cố ý trực tiếp", "C. Lỗi vô ý vì cẩu thả", "D. Lỗi cố ý gián tiếp"],
+                ans: "D",
+                explain: "Thấy trước hậu quả nhưng để mặc cho hậu quả xảy ra → Cố ý gián tiếp.",
+                keyword: "bác sỹ từ chối phẫu thuật",
+                tip: "Thấy trước + để mặc = Cố ý gián tiếp."
+            },
+            {
+                id: 62, part: 2, level: 2,
+                q: "Phương án nào sau đây là đặc điểm riêng của quy phạm pháp luật:",
+                options: ["A. Được nhà nước đảm bảo thực hiện", "B. Tính quy phạm", "C. Tính phổ biến", "D. Tính bắt buộc"],
+                ans: "A",
+                explain: "Chỉ QPPL mới được Nhà nước đảm bảo thực hiện bằng quyền lực cưỡng chế.",
+                keyword: "đặc điểm riêng QPPL",
+                tip: "Được Nhà nước đảm bảo thực hiện."
+            },
+            {
+                id: 63, part: 2, level: 2,
+                q: "Yếu tố nào sau đây thuộc mặt chủ quan của vi phạm pháp luật:",
+                options: ["A. Hành vi trái pháp luật", "B. Động cơ", "C. Hậu quả", "D. Quan hệ pháp luật bị xâm hại"],
+                ans: "B",
+                explain: "Động cơ thuộc mặt chủ quan (bên trong tâm lý người vi phạm).",
+                keyword: "mặt chủ quan",
+                tip: "Động cơ = bên trong = Chủ quan."
+            },
+            {
+                id: 64, part: 2, level: 2,
+                q: "Chủ thể nào sau đây có quyền ban hành thông tư:",
+                options: ["A. Uỷ ban nhân dân", "B. Thủ tướng Chính phủ", "C. Chính phủ", "D. Bộ trưởng, thủ trưởng cơ quan ngang Bộ"],
+                ans: "D",
+                explain: "Bộ trưởng, thủ trưởng cơ quan ngang Bộ có thẩm quyền ban hành Thông tư.",
+                keyword: "ban hành thông tư",
+                tip: "Thông tư = Bộ trưởng."
+            },
+            {
+                id: 65, part: 2, level: 2,
+                q: "Những sự kiện mà sự xuất hiện hay mất đi của chúng được pháp luật gắn liền với việc hình thành, thay đổi hoặc chấm dứt quan hệ pháp luật được gọi là:",
+                options: ["A. Sự kiện pháp lý", "B. Sự kiện thực tế", "C. Sự biến", "D. Hành vi"],
+                ans: "A",
+                explain: "Đó chính là định nghĩa của Sự kiện pháp lý.",
+                keyword: "sự kiện pháp lý",
+                tip: "Gắn với hình thành/thay đổi/chấm dứt QHPL = Sự kiện pháp lý."
+            },
+            {
+                id: 66, part: 2, level: 2,
+                q: "Điểm khác biệt giữa vi phạm hành chính và tội phạm là:",
+                options: [
+                    "A. Tính chất và mức độ nguy hiểm cho xã hội",
+                    "B. Thẩm quyền xử lý vi phạm",
+                    "C. Thủ tục xử lý vi phạm",
+                    "D. Cả ba phương án trên đều đúng"
+                ],
+                ans: "D",
+                explain: "VPHC và tội phạm khác nhau ở cả mức độ nguy hiểm, thẩm quyền và thủ tục xử lý.",
+                keyword: "khác biệt VPHC và tội phạm",
+                tip: "Cả 3 phương án đều đúng."
+            },
+            {
+                id: 67, part: 2, level: 2,
+                q: "Phương án nào sau đây thể hiện tính giai cấp của pháp luật:",
+                options: [
+                    "A. Pháp luật là sản phẩm của xã hội có giai cấp",
+                    "B. Pháp luật thể hiện ý chí của giai cấp thống trị",
+                    "C. Pháp luật là công cụ để điều chỉnh các mối quan hệ giai cấp",
+                    "D. Cả ba phương án trên đều đúng"
+                ],
+                ans: "D",
+                explain: "Cả 3 ý đều thể hiện tính giai cấp của pháp luật.",
+                keyword: "tính giai cấp pháp luật",
+                tip: "Cả 3 đều đúng."
+            },
+            {
+                id: 68, part: 2, level: 2,
+                q: "Pháp luật là:",
+                options: [
+                    "A. Hệ thống quy tắc xử sự chung do nhà nước ban hành và đảm bảo thực hiện.",
+                    "B. Ý chí của giai cấp thống trị.",
+                    "C. Ý chí của Nhà nước.",
+                    "D. Ý chí của nhà nước và ý chí của xã hội."
+                ],
+                ans: "A",
+                explain: "Định nghĩa chuẩn về pháp luật trong Giáo trình TMU.",
+                keyword: "định nghĩa pháp luật",
+                tip: "Hệ thống quy tắc xử sự chung do NN ban hành."
+            },
+            {
+                id: 69, part: 2, level: 2,
+                q: "Hành vi gây thiệt hại trong phòng vệ chính đáng không phải là vi phạm pháp luật, vì:",
+                options: [
+                    "A. Người thực hiện hành vi không có lỗi vô ý",
+                    "B. Mức độ thiệt hại nhỏ hơn thiệt hại cần ngăn ngừa",
+                    "C. Hành vi đó không nguy hiểm cho xã hội",
+                    "D. Hành vi đó không trái pháp luật"
+                ],
+                ans: "D",
+                explain: "Phòng vệ chính đáng là trường hợp loại trừ tính trái pháp luật.",
+                keyword: "phòng vệ chính đáng",
+                tip: "Phòng vệ chính đáng = KHÔNG trái pháp luật."
+            },
+            {
+                id: 70, part: 2, level: 2,
+                q: "Văn bản quy phạm pháp luật nào sau đây do Thủ tướng Chính phủ ban hành:",
+                options: ["A. Quyết định", "B. Lệnh", "C. Nghị định", "D. Cả 3 phương án trên"],
+                ans: "A",
+                explain: "Thủ tướng Chính phủ ban hành Quyết định.",
+                keyword: "Thủ tướng ban hành",
+                tip: "Thủ tướng → Quyết định."
+            },
+            {
+                id: 71, part: 2, level: 2,
+                q: "Trong mối quan hệ giữa pháp luật với kinh tế, hãy lựa chọn phương án đúng:",
+                options: [
+                    "A. Pháp luật vẫn có thể cao hơn điều kiện kinh tế - xã hội",
+                    "B. Pháp luật không thể cao hơn điều kiện kinh tế - xã hội",
+                    "C. Pháp luật luôn luôn phù hợp với điều kiện kinh tế - xã hội",
+                    "D. Cả 3 phương án trên đều đúng"
+                ],
+                ans: "A",
+                explain: "Pháp luật có tính độc lập tương đối nên đôi khi có thể đi trước hoặc cao hơn thực tế KT-XH để định hướng.",
+                keyword: "pháp luật với kinh tế",
+                tip: "Đáp án gốc TMU: A."
+            },
+            {
+                id: 72, part: 2, level: 2,
+                q: "Lệnh là văn bản quy phạm pháp luật do cơ quan nào ban hành:",
+                options: ["A. Chính Phủ", "B. Ủy ban thường vụ Quốc hội", "C. Thủ tướng Chính phủ", "D. Chủ tịch nước"],
+                ans: "D",
+                explain: "Chủ tịch nước ban hành Lệnh và Quyết định.",
+                keyword: "Lệnh",
+                tip: "Chủ tịch nước → Lệnh."
+            },
+            {
+                id: 73, part: 2, level: 2,
+                q: "Chỉ thị là văn bản quy phạm pháp luật do cơ quan nào ban hành:",
+                options: ["A. Ủy ban nhân dân các cấp", "B. Thủ tướng Chính phủ", "C. Bộ Nội vụ", "D. Quốc Hội"],
+                ans: "A",
+                explain: "Theo ngân hàng đề thi TMU gốc, đáp án là A (UBND các cấp).",
+                keyword: "Chỉ thị • đáp án gốc",
+                tip: "Lưu ý đáp án ngân hàng gốc câu 73 là A."
+            },
+            {
+                id: 74, part: 2, level: 2,
+                q: "Chế tài kỷ luật là:",
+                options: [
+                    "A. Biện pháp cưỡng chế của Nhà nước áp dụng cho những chủ thể vi phạm pháp luật",
+                    "B. Sự trừng phạt của Nhà nước dành cho mọi chủ thể vi phạm pháp luật",
+                    "C. Sự trừng phạt dành cho các cơ quan Nhà nước làm sai mệnh lệnh hành chính",
+                    "D. Biện pháp cưỡng chế có tính nghiêm khắc áp dụng cho một tổ chức vi phạm pháp luật"
+                ],
+                ans: "A",
+                explain: "Đáp án theo ngân hàng câu hỏi gốc TMU là A.",
+                keyword: "chế tài kỷ luật",
+                tip: "Biện pháp cưỡng chế... → A."
+            },
+            {
+                id: 75, part: 2, level: 2,
+                q: "Khẳng định nào sau đây là đúng:",
+                options: [
+                    "A. Chế tài là hình phạt",
+                    "B. Hình phạt là một loại chế tài",
+                    "C. Chế tài là các biện pháp xử phạt hành chính",
+                    "D. Cả ba phương án trên đều đúng"
+                ],
+                ans: "B",
+                explain: "Chế tài rộng hơn (gồm 4 loại); hình phạt là chế tài trong luật hình sự.",
+                keyword: "hình phạt • chế tài",
+                tip: "Hình phạt nằm TRONG chế tài."
+            },
+            {
+                id: 76, part: 2, level: 2,
+                q: "Văn bản quy phạm pháp luật nào sau đây do Chính phủ ban hành:",
+                options: ["A. Thông tư", "B. Nghị quyết", "C. Nghị định", "D. Quyết định"],
+                ans: "C",
+                explain: "Chính phủ ban hành Nghị định.",
+                keyword: "Chính phủ",
+                tip: "CP = Nghị định."
+            },
+            {
+                id: 77, part: 2, level: 2,
+                q: "Khẳng định nào sau đây là sai:",
+                options: [
+                    "A. Quy phạm pháp luật là một loại quy phạm xã hội",
+                    "B. Quy phạm pháp luật là loại quy phạm do nhà nước ban hành",
+                    "C. Quy phạm pháp luật là loại quy phạm điều chỉnh tất cả các quan hệ xã hội",
+                    "D. Quy phạm pháp luật là loại quy phạm mang tính giai cấp"
+                ],
+                ans: "C",
+                explain: "QPPL chỉ điều chỉnh các quan hệ xã hội cơ bản/quan trọng, không điều chỉnh TẤT CẢ (như tình bạn, tình yêu).",
+                keyword: "điều chỉnh tất cả QHXH",
+                tip: "Chữ 'tất cả' → SAI."
+            },
+            {
+                id: 78, part: 2, level: 2,
+                q: "Hành vi nào sau đây chắc chắn là vi phạm pháp luật:",
+                options: [
+                    "A. Nam là người có năng lực hành vi đầy đủ, do không chú ý nên đã đi vào đường ngược chiều.",
+                    "B. Bắc vô cớ dùng dao đâm chết Bình",
+                    "C. Hùng là người có trí tuệ bình thường, gây thương tích cho B",
+                    "D. Cả ba phương án trên"
+                ],
+                ans: "A",
+                explain: "Chỉ phương án A nêu rõ đầy đủ năng lực hành vi + hành vi trái pháp luật + có lỗi (vô ý). B và C chưa rõ năng lực/tuổi/lỗi.",
+                keyword: "chắc chắn là VPPL",
+                tip: "Phải đủ dữ kiện năng lực + hành vi + lỗi → A."
+            },
+            {
+                id: 79, part: 2, level: 2,
+                q: "Trường hợp nào trong các phương án sau đây, lỗi của chủ thể có hình thức là cố ý trực tiếp:",
+                options: [
+                    "A. Chủ thể nhận thức rõ hành vi của mình là nguy hiểm cho xã hội, thấy trước hậu quả của hành vi và mong muốn hậu quả đó xảy ra",
+                    "B. Chủ thể nhận thức rõ hành vi của mình là nguy hiểm cho xã hội, thấy trước hậu quả của hành vi, tuy không mong muốn nhưng có ý thức để mặc cho hậu quả đó xảy ra",
+                    "C. Chủ thể nhận thức rõ hành vi của mình là nguy hiểm cho xã hội, thấy trước hậu quả của hành vi nhưng do cẩu thả nên vẫn thực hiện hành vi",
+                    "D. Chủ thể nhận thức rõ hành vi của mình là nguy hiểm cho xã hội, thấy trước hậu quả của hành vi nhưng cho rằng hậu quả đó có thể ngăn chặn được"
+                ],
+                ans: "A",
+                explain: "Cố ý trực tiếp = Thấy trước + MONG MUỐN hậu quả xảy ra.",
+                keyword: "cố ý trực tiếp • mong muốn",
+                tip: "Mong muốn hậu quả = Trực tiếp."
+            },
+            {
+                id: 80, part: 2, level: 2,
+                q: "Văn bản nào sau đây không phải là văn bản áp dụng pháp luật:",
+                options: [
+                    "A. Bản án của tòa án",
+                    "B. Quyết định của Hiệu trưởng trường Đại học thương mại về việc kỷ luật sinh viên",
+                    "C. Pháp lệnh",
+                    "D. Quyết định xử phạt vi phạm hành chính của cơ quan Công an"
+                ],
+                ans: "C",
+                explain: "Pháp lệnh là văn bản QUY PHẠM pháp luật (áp dụng chung).",
+                keyword: "không phải VB áp dụng",
+                tip: "Pháp lệnh = VBQPPL."
+            },
+            {
+                id: 81, part: 2, level: 2,
+                q: "Chủ thể có thẩm quyền ban hành Nghị định là:",
+                options: ["A. Chính phủ.", "B. Chủ tịch nước.", "C. Thủ tướng Chính phủ.", "D. Bộ trưởng, thủ trưởng cơ quan ngang Bộ"],
+                ans: "A",
+                explain: "Chính phủ ban hành Nghị định.",
+                keyword: "ban hành Nghị định",
+                tip: "Nghị định = Chính phủ."
+            },
+            {
+                id: 82, part: 2, level: 2,
+                q: "Chủ thể nào sau đây có thẩm quyền ban hành Nghị quyết với tư cách là văn bản quy phạm pháp luật:",
+                options: [
+                    "A. Chính phủ, Thủ tướng Chính phủ.",
+                    "B. Bộ Tư pháp, Ủy ban nhân dân.",
+                    "C. Quốc hội, Hội đồng nhân dân.",
+                    "D. Chủ tịch nước, Viện trưởng Viện kiểm sát nhân dân."
+                ],
+                ans: "C",
+                explain: "Quốc hội, UBTVQH, Hội đồng thẩm phán TANDTC và HĐND các cấp ban hành Nghị quyết.",
+                keyword: "ban hành Nghị quyết",
+                tip: "Quốc hội + HĐND → Nghị quyết."
+            },
+            {
+                id: 83, part: 2, level: 3,
+                q: "Xác định hình thức lỗi của Ánh, khi Ánh say rượu và đã gây tai nạn giao thông làm Sáng chết:",
+                options: ["A. Vô ý do cẩu thả", "B. Vô ý vì quá tự tin", "C. Cố ý gián tiếp", "D. Không có lỗi"],
+                ans: "B",
+                explain: "Say rượu lái xe thấy nguy hiểm nhưng tự tin mình làm chủ được → Vô ý vì quá tự tin.",
+                keyword: "say rượu gây tai nạn",
+                tip: "Say rượu gây tai nạn = Vô ý vì quá tự tin."
+            },
+            {
+                id: 84, part: 2, level: 3,
+                q: "Khẳng định nào sau đây sai:",
+                options: [
+                    "A. Sự kiện pháp lý là mọi sự kiện xảy ra trong thực tế đời sống",
+                    "B. Sự kiện pháp lý gồm sự biến pháp lý và hành vi pháp lý",
+                    "C. Sự kiện pháp lý phải là những sự kiện thực tế có ý nghĩa về mặt pháp lý",
+                    "D. Không phải mọi sự kiện xảy ra trong đời sống đều là sự kiện pháp lý"
+                ],
+                ans: "A",
+                explain: "Không phải mọi sự kiện thực tế đều là sự kiện pháp lý.",
+                keyword: "sự kiện pháp lý sai",
+                tip: "Chữ 'mọi sự kiện' → SAI."
+            },
+            {
+                id: 85, part: 2, level: 3,
+                q: "Khẳng định nào sau đây là sai:",
+                options: [
+                    "A. Vi phạm pháp luật luôn là hành vi trái pháp luật",
+                    "B. Người vi phạm pháp luật luôn có lỗi",
+                    "C. Mọi hành vi trái pháp luật gây thiệt hại nghiêm trọng cho các quan hệ xã hội được pháp luật bảo vệ đều là hành vi vi phạm pháp luật",
+                    "D. Vi phạm pháp luật do người có năng lực trách nhiệm pháp lý thực hiện"
+                ],
+                ans: "C",
+                explain: "Người điên hoặc trẻ nhỏ gây thiệt hại nghiêm trọng vẫn không bị coi là VPPL vì không có lỗi/năng lực.",
+                keyword: "mọi hành vi trái PL",
+                tip: "Thiếu yếu tố lỗi → C sai."
+            },
+            {
+                id: 86, part: 2, level: 3,
+                q: "Khẳng định nào sau đây là sai:",
+                options: [
+                    "A. Một người có thể phải chịu trách nhiệm hành chính và trách nhiệm kỷ luật đối với một hành vi nguy hiểm cho xã hội mà họ đã thực hiện",
+                    "B. Một người có thể phải chịu trách nhiệm hình sự và trách nhiệm kỷ luật đối với một hành vi nguy hiểm cho xã hội mà họ đã thực hiện",
+                    "C. Một người có thể phải chịu trách nhiệm hình sự và trách nhiệm kỷ luật và trách nhiệm dân sự đối với một hành vi nguy hiểm cho xã hội mà họ đã thực hiện",
+                    "D. Một người chỉ phải chịu một loại trách nhiệm pháp lý đối với một hành vi nguy hiểm cho xã hội mà họ đã thực hiện"
+                ],
+                ans: "D",
+                explain: "Một hành vi có thể đồng thời chịu nhiều loại trách nhiệm pháp lý.",
+                keyword: "chỉ một loại TNPL",
+                tip: "Chữ 'chỉ một loại' → SAI."
+            },
+            {
+                id: 87, part: 2, level: 3,
+                q: "Khẳng định nào sau đây là sai:",
+                options: [
+                    "A. Người có năng lực trách nhiệm pháp lý thực hiện hành vi vi phạm pháp luật trong tình trạng say rượu không phải chịu trách nhiệm pháp lý",
+                    "B. Người có năng lực trách nhiệm hình sự thực hiện hành vi phạm tội trong tình trạng say rượu vẫn phải chịu trách nhiệm hình sự",
+                    "C. Người có năng lực trách nhiệm hành chính thực hiện hành vi vi phạm hành chính trong tình trạng say rượu vẫn phải chịu trách nhiệm hành chính",
+                    "D. Người có năng lực trách nhiệm dân sự thực hiện hành vi vi phạm dân sự trong tình trạng say rượu vẫn phải chịu trách nhiệm dân sự"
+                ],
+                ans: "A",
+                explain: "Say rượu không bao giờ được miễn trách nhiệm pháp lý.",
+                keyword: "say rượu • không phải chịu",
+                tip: "Say rượu vẫn chịu trách nhiệm bình thường."
+            },
+
+            // --- PHẦN 3: LUẬT DÂN SỰ & THỪA KẾ (Câu 88 → 178) ---
+            {
+                id: 88, part: 3, level: 1,
+                q: "Việt và Mai là vợ chồng. Năm 2001, hai người lập di chúc chung. Năm 2002 Việt chết. Năm 2005 Mai chết. Năm 2006 tiến hành chia di sản. Thời điểm di chúc có hiệu lực là:",
+                options: ["A. Năm 2005.", "B. Năm 2002.", "C. Năm 2001.", "D. Năm 2006."],
+                ans: "A",
+                explain: "Di chúc chung vợ chồng có hiệu lực khi người sau cùng chết (2005).",
+                keyword: "di chúc chung",
+                tip: "Người chết sau cùng (2005)."
+            },
+            {
+                id: 89, part: 3, level: 1,
+                q: "Trường hợp nào sau đây không làm chấm dứt quyền sở hữu của Mai đối với điện thoại:",
+                options: [
+                    "A. Mai bán điện thoại.",
+                    "B. Điện thoại của Mai bị cơ quan nhà nước có thẩm quyền tịch thu vĩnh viễn.",
+                    "C. Mai bị mất điện thoại.",
+                    "D. Điện thoại của Mai bị cháy trong vụ hỏa hoạn."
+                ],
+                ans: "C",
+                explain: "Khi bị mất, quyền sở hữu vẫn thuộc về Mai (Mai vẫn có quyền đòi lại nếu tìm thấy).",
+                keyword: "không chấm dứt sở hữu",
+                tip: "Bị mất = vẫn còn quyền sở hữu."
+            },
+            {
+                id: 90, part: 3, level: 1,
+                q: "Độ tuổi được quy định là sẽ có đầy đủ năng lực hành vi dân sự là:",
+                options: ["A. Từ 16 tuổi", "B. Từ 18 tuổi", "C. Đủ 16 tuổi", "D. Đủ 18 tuổi"],
+                ans: "D",
+                explain: "Người từ đủ 18 tuổi trở lên có đầy đủ năng lực hành vi dân sự.",
+                keyword: "đầy đủ NLHV dân sự",
+                tip: "ĐỦ 18 tuổi."
+            },
+            {
+                id: 91, part: 3, level: 1,
+                q: "Nội dung của quyền sở hữu bao gồm:",
+                options: [
+                    "A. Quyền chiếm hữu, quyền sử dụng và quyền định đoạt",
+                    "B. Quyền quản lý, quyền sử dụng và quyền định đoạt",
+                    "C. Quyền chiếm hữu, quyền đòi lại tài sản và quyền định đoạt",
+                    "D. Quyền thừa kế, quyền sử dụng và quyền định đoạt"
+                ],
+                ans: "A",
+                explain: "Quyền sở hữu gồm Chiếm hữu, Sử dụng, Định đoạt.",
+                keyword: "quyền sở hữu",
+                tip: "Chiếm - Dụng - Đoạt."
+            },
+            {
+                id: 92, part: 3, level: 1,
+                q: "Ông Ân có con là Xuân, 35 tuổi. Xuân đã lấy vợ là Hoa và có hai con nhỏ là Minh và Nguyệt. Năm 2008, ông Ân lập di chúc hợp pháp, để cho Xuân toàn bộ di sản, sau đó ông Ân bị mất trí. Năm 2009 Xuân chết do hỏa hoạn. Tháng 3 năm 2010, ông Ân mất do già yếu. Hãy chọn phương án đúng trong các phương án sau:",
+                options: [
+                    "A. Xuân được nhận di sản theo di chúc của Ân",
+                    "B. Hoa được nhận di sản của Ân thay Xuân",
+                    "C. Di sản của Ân được chia theo pháp luật",
+                    "D. Cả ba phương án trên đều sai"
+                ],
+                ans: "C",
+                explain: "Người thừa kế theo di chúc (Xuân) chết trước người lập di chúc (Ân) nên phần di chúc đó vô hiệu → chia theo pháp luật.",
+                keyword: "chết trước người lập di chúc",
+                tip: "Chết trước → di chúc vô hiệu → chia theo PL."
+            },
+            {
+                id: 93, part: 3, level: 1,
+                q: "Đối tượng nào sau đây không thuộc hàng thừa kế thứ nhất:",
+                options: [
+                    "A. Con nuôi của người để lại di sản được pháp luật thừa nhận",
+                    "B. Con dâu, con rể của người để lại di sản",
+                    "C. Con ngoài giá thú của người để lại di sản",
+                    "D. Con riêng của vợ hoặc chồng của người để lại di sản, có quan hệ với người đó như cha con, mẹ con"
+                ],
+                ans: "B",
+                explain: "Con dâu, con rể không thuộc hàng thừa kế thứ nhất.",
+                keyword: "con dâu, con rể",
+                tip: "Con dâu, con rể KHÔNG được hưởng thừa kế."
+            },
+            {
+                id: 94, part: 3, level: 1,
+                q: "Giao dịch dân sự là:",
+                options: ["A. Hợp đồng", "B. Hợp đồng hoặc hành vi pháp lý đơn phương", "C. Hành vi pháp lý đơn phương", "D. Cả 3 phương án trên đều sai"],
+                ans: "B",
+                explain: "Điều 116 BLDS 2015: Giao dịch dân sự là hợp đồng hoặc hành vi pháp lý đơn phương.",
+                keyword: "giao dịch dân sự",
+                tip: "Hợp đồng + Đơn phương."
+            },
+            {
+                id: 95, part: 3, level: 1,
+                q: "Đối tượng điều chỉnh của Luật dân sự là quan hệ về tài sản và quan hệ nhân thân phát sinh trong:",
+                options: [
+                    "A. Quan hệ dân sự, hôn nhân và gia đình, đất đai, lao động",
+                    "B. Quan hệ dân sự, đầu tư, hôn nhân và gia đình",
+                    "C. Quan hệ dân sự và lao động",
+                    "D. Quan hệ dân sự, hôn nhân và gia đình, kinh doanh thương mại, lao động"
+                ],
+                ans: "D",
+                explain: "Theo Điều 1 BLDS 2015 và ngân hàng gốc TMU: dân sự, HN&GĐ, KDTM, lao động.",
+                keyword: "đối tượng điều chỉnh LDS",
+                tip: "4 lĩnh vực ở D."
+            },
+            {
+                id: 96, part: 3, level: 1,
+                q: "Am có tài sản riêng là 200 triệu, có hai con là Cư và Dư. Am lập di chúc để lại 100 triệu đồng cho Cư với điều kiện Cư phải đánh Ban để trả thù cho Am. 100 triệu đồng còn lại Am để lại cho Dư không có điều kiện kèm theo. Hãy xác định tính hợp pháp của di chúc.",
+                options: [
+                    "A. Phần di chúc liên quan đến di sản mà Cư được hưởng bị vô hiệu, phần di chúc liên quan đến phần di sản mà Dư được hưởng có hiệu lực pháp luật",
+                    "B. Toàn bộ di chúc vô hiệu",
+                    "C. Toàn bộ di chúc có hiệu lực",
+                    "D. Cả ba phương án trên đều sai"
+                ],
+                ans: "A",
+                explain: "Phần di chúc trái pháp luật (xúi đánh người) vô hiệu, phần hợp pháp của Dư vẫn có hiệu lực.",
+                keyword: "vô hiệu từng phần",
+                tip: "Phần sai bỏ, phần đúng giữ."
+            },
+            {
+                id: 97, part: 3, level: 1,
+                q: "Sở hữu chung của vợ chồng là:",
+                options: ["A. Sở hữu chung thống nhất", "B. Sở hữu chung theo phần", "C. Sở hữu chung hỗn hợp", "D. Sở hữu chung hợp nhất"],
+                ans: "D",
+                explain: "Tài sản chung vợ chồng là sở hữu chung hợp nhất.",
+                keyword: "sở hữu chung vợ chồng",
+                tip: "Hợp nhất."
+            },
+            {
+                id: 98, part: 3, level: 1,
+                q: "Am có vợ là Bình và có con gái là Cầm (19 tuổi và có khả năng lao động), con nuôi là Dương (12 tuổi), em trai là Phú. Nếu Am chết và có lập di chúc để lại toàn bộ tài sản cho Phú thì những người nào được hưởng thừa kế di sản của Am:",
+                options: ["A. Phú", "B. Bình và Phú", "C. Bình, Dương và Phú", "D. Bình, Cầm, Dương và Phú"],
+                ans: "C",
+                explain: "Phú hưởng theo di chúc. Bình (vợ) và Dương (12t chưa thành niên) hưởng 2/3 suất theo Đ.644. Cầm 19t có khả năng lao động nên không được hưởng.",
+                keyword: "hưởng Đ.644",
+                tip: "Loại Cầm (19t khỏe mạnh) → Bình, Dương, Phú."
+            },
+            {
+                id: 99, part: 3, level: 1,
+                q: "Trường hợp nào sau đây không phải là thừa kế:",
+                options: [
+                    "A. Ông Ái thấy mình ốm nặng, gọi con gái là chị Bình đến để cho 500 triệu đồng, hai ngày sau ông A mất",
+                    "B. Chị Bình nhận 500 triệu đồng từ di sản của ông Ái theo di chúc",
+                    "C. Chị Bình nhận 500 triệu đồng từ di sản của ông Ái theo pháp luật",
+                    "D. Cả ba phương án trên"
+                ],
+                ans: "A",
+                explain: "Tặng cho tài sản khi còn sống là hợp đồng tặng cho, không phải thừa kế.",
+                keyword: "không phải thừa kế",
+                tip: "Cho khi còn sống = tặng cho."
+            },
+            {
+                id: 100, part: 3, level: 1,
+                q: "Chủ sở hữu tài sản có quyền:",
+                options: ["A. Chiếm hữu tài sản", "B. Sử dụng tài sản", "C. Định đoạt đối với tài sản", "D. Cả ba phương án trên"],
+                ans: "D",
+                explain: "Chủ sở hữu có đủ 3 quyền: chiếm hữu, sử dụng, định đoạt.",
+                keyword: "chủ sở hữu",
+                tip: "Cả 3 quyền."
+            },
+            {
+                id: 101, part: 3, level: 1,
+                q: "Đối tượng nào sau đây thuộc hàng thừa kế thứ nhất:",
+                options: [
+                    "A. Cha, mẹ, vợ, chồng, của người để lại di sản",
+                    "B. Con đẻ của người để lại di sản",
+                    "C. Con nuôi của người để lại di sản được pháp luật thừa nhận",
+                    "D. Cả ba phương án trên đều đúng"
+                ],
+                ans: "D",
+                explain: "Hàng 1 gồm cha, mẹ, vợ, chồng, con đẻ, con nuôi.",
+                keyword: "hàng thừa kế 1",
+                tip: "Cả 3 đều đúng."
+            },
+            {
+                id: 102, part: 3, level: 1,
+                q: "Quan hệ xã hội nào sau đây không thuộc phạm vi điều chỉnh của Luật dân sự:",
+                options: [
+                    "A. An nhận tiền lương tháng do doanh nghiệp chi trả",
+                    "B. An mua xe máy của Bốn để dùng",
+                    "C. An nhận thừa kế của Cúc",
+                    "D. An tặng đồng hồ cho Bốn nhân ngày sinh nhật"
+                ],
+                ans: "A",
+                explain: "Quan hệ trả lương thuộc sự điều chỉnh của Luật Lao động.",
+                keyword: "không thuộc LDS",
+                tip: "Tiền lương = Luật Lao động."
+            },
+            {
+                id: 103, part: 3, level: 1,
+                q: "Di sản thừa kế bao gồm:",
+                options: [
+                    "A. Tài sản riêng của người chết",
+                    "B. Phần tài sản của người chết trong khối tài chung với người khác",
+                    "C. Quyền về tài sản do người chết để lại",
+                    "D. Cả 3 phương án trên đều đúng"
+                ],
+                ans: "D",
+                explain: "Di sản gồm tài sản riêng, phần trong tài sản chung và các quyền về tài sản.",
+                keyword: "di sản thừa kế",
+                tip: "Cả 3 đều đúng."
+            },
+            {
+                id: 104, part: 3, level: 1,
+                q: "Tài sản bao gồm:",
+                options: ["A. Tiền", "B. Vật", "C. Giấy tờ có giá và quyền tài sản", "D. Cả ba phương án trên"],
+                ans: "D",
+                explain: "Điều 105 BLDS: vật, tiền, giấy tờ có giá, quyền tài sản.",
+                keyword: "tài sản",
+                tip: "Cả 3 đều đúng."
+            },
+            {
+                id: 105, part: 3, level: 1,
+                q: "Di chúc miệng có nhiều người làm chứng có hiệu lực trong thời hạn:",
+                options: ["A. Năm tháng", "B. Ba tháng", "C. Một năm", "D. Hai năm"],
+                ans: "B",
+                explain: "Sau 3 tháng nếu người lập di chúc còn sống khỏe mạnh thì di chúc miệng mặc nhiên hủy bỏ.",
+                keyword: "di chúc miệng • thời hạn",
+                tip: "Miệng = 3 tháng."
+            },
+            {
+                id: 106, part: 3, level: 1,
+                q: "Người thừa kế theo pháp luật được xác định trên cơ sở:",
+                options: ["A. Quan hệ hôn nhân", "B. Quan hệ nuôi dưỡng", "C. Quan hệ huyết thống", "D. Cả 3 phương án trên"],
+                ans: "D",
+                explain: "3 quan hệ: hôn nhân, huyết thống, nuôi dưỡng.",
+                keyword: "thừa kế theo PL",
+                tip: "Cả 3 quan hệ."
+            },
+            {
+                id: 107, part: 3, level: 1,
+                q: "Con nuôi được pháp luật thừa nhận là hàng thừa kế thứ nhất của:",
+                options: [
+                    "A. Con đẻ của người nuôi con nuôi",
+                    "B. Bố, mẹ của người nuôi con nuôi",
+                    "C. Bố nuôi, mẹ nuôi, bố đẻ, mẹ đẻ",
+                    "D. Cả 3 phương án trên đều đúng"
+                ],
+                ans: "C",
+                explain: "Con nuôi hợp pháp vẫn thuộc hàng 1 của cả bố mẹ đẻ lẫn bố mẹ nuôi.",
+                keyword: "con nuôi • hàng 1",
+                tip: "Hưởng cả 2 bên: đẻ + nuôi."
+            },
+            {
+                id: 108, part: 3, level: 1,
+                q: "Thời điểm mở thừa kế là:",
+                options: [
+                    "A. Thời điểm người có tài sản chết",
+                    "B. Thời điểm chia di sản thừa kế",
+                    "C. Thời điểm mà tất cả những người thừa kế nhận phần di sản được chia",
+                    "D. Cả ba phương án trên"
+                ],
+                ans: "A",
+                explain: "Thời điểm mở thừa kế là thời điểm người có tài sản chết.",
+                keyword: "mở thừa kế",
+                tip: "Mở = lúc chết."
+            },
+            {
+                id: 109, part: 3, level: 1,
+                q: "Cá nhân có năng lực pháp luật dân sự từ thời điểm nào:",
+                options: [
+                    "A. Thời điểm được sinh ra",
+                    "B. Khi được sinh ra, trừ trường hợp được hưởng thừa kế di sản của cha là thời điểm thành thai",
+                    "C. Đủ 6 tuổi",
+                    "D. Đủ 18 tuổi"
+                ],
+                ans: "B",
+                explain: "Có từ khi sinh ra; riêng thai nhi đã thành thai trước khi người để lại di sản chết và sinh ra còn sống vẫn được hưởng thừa kế.",
+                keyword: "NLPL dân sự • thành thai",
+                tip: "Chọn B (có ngoại lệ thành thai)."
+            },
+            {
+                id: 110, part: 3, level: 1,
+                q: "Độ tuổi bắt đầu có năng lực hành vi dân sự là:",
+                options: ["A. Đủ 6 tuổi.", "B. Đủ 15 tuổi.", "C. Đủ 16 tuổi.", "D. Đủ 18 tuổi."],
+                ans: "A",
+                explain: "Từ đủ 6 tuổi trở lên bắt đầu có năng lực hành vi dân sự một phần.",
+                keyword: "bắt đầu NLHV dân sự",
+                tip: "Bắt đầu = đủ 6 tuổi."
+            },
+            {
+                id: 111, part: 3, level: 1,
+                q: "Di chúc của người từ đủ 15 tuổi đến dưới 18 tuổi chỉ có hiệu lực pháp lý khi:",
+                options: [
+                    "A. Di chúc miệng, có nhiều người làm chứng.",
+                    "B. Được lập thành văn bản",
+                    "C. Được lập thành văn bản và được sự đồng ý của người giám hộ",
+                    "D. Di chúc miệng được sự đồng ý của người giám hộ"
+                ],
+                ans: "C",
+                explain: "Phải lập thành văn bản và được cha mẹ/người giám hộ đồng ý.",
+                keyword: "15 đến dưới 18 tuổi",
+                tip: "Văn bản + giám hộ đồng ý."
+            },
+            {
+                id: 112, part: 3, level: 1,
+                q: "Quan hệ tài sản là:",
+                options: [
+                    "A. Quan hệ xã hội hình thành giữa con người với con người thông qua một tài sản cụ thể",
+                    "B. Quan hệ xã hội hình thành giữa con người với con người và không nhất thiết phải gắn với một tài sản cụ thể",
+                    "C. Quan hệ giữa con người với tài sản",
+                    "D. Quan hệ giữa tài sản với tài sản"
+                ],
+                ans: "A",
+                explain: "Quan hệ tài sản luôn là quan hệ giữa người với người thông qua một tài sản cụ thể.",
+                keyword: "quan hệ tài sản",
+                tip: "Người với người thông qua tài sản."
+            },
+            {
+                id: 113, part: 3, level: 1,
+                q: "Con nuôi chỉ được hưởng thừa kế theo pháp luật của bố (mẹ nuôi) khi:",
+                options: [
+                    "A. Được pháp luật thừa nhận",
+                    "B. Bố (mẹ nuôi) cho phép",
+                    "C. Con đẻ của bố (mẹ nuôi) đã chết",
+                    "D. Tất cả các phương án trên đều đúng"
+                ],
+                ans: "A",
+                explain: "Việc nhận con nuôi phải được đăng ký hợp pháp, được pháp luật thừa nhận.",
+                keyword: "con nuôi hợp pháp",
+                tip: "Được pháp luật thừa nhận."
+            },
+            {
+                id: 114, part: 3, level: 1,
+                q: "Khanh chết mà không để lại di chúc. Ai trong số những người sau đây không được hưởng thừa kế theo pháp luật:",
+                options: ["A. Con nuôi hợp pháp của Khanh.", "B. Con dâu của Khanh.", "C. Con ngoài giá thú của Khanh.", "D. Mẹ đẻ của Khanh."],
+                ans: "B",
+                explain: "Con dâu không được hưởng thừa kế theo pháp luật.",
+                keyword: "con dâu",
+                tip: "Con dâu = loại."
+            },
+            {
+                id: 115, part: 3, level: 1,
+                q: "Hưng và Dương là hai bố con. Trong trường hợp nào sau đây, Dương bị truất quyền thừa kế:",
+                options: [
+                    "A. Dương đã giả mạo di chúc của Hưng để được hưởng thừa kế.",
+                    "B. Dương đánh Hưng gây thương tích và đã bị Tòa án kết án về hành vi đó.",
+                    "C. Dương có hành vi ngược đãi Hưng và đã bị Tòa án kết án về hành vi đó.",
+                    "D. Cả ba phương án trên."
+                ],
+                ans: "D",
+                explain: "Cả 3 trường hợp đều thuộc Điều 621 BLDS về người không được quyền hưởng di sản.",
+                keyword: "truất quyền thừa kế",
+                tip: "Cả 3 đều đúng."
+            },
+            {
+                id: 116, part: 3, level: 2,
+                q: "Hòa thuê nhà của Minh để ở, vậy:",
+                options: [
+                    "A. Minh chỉ chuyển giao cho Hòa quyền chiếm hữu ngôi nhà",
+                    "B. Minh chỉ chuyển giao cho Hòa quyền sử dụng ngôi nhà",
+                    "C. Minh đã chuyển giao cho Hòa quyền sở hữu ngôi nhà",
+                    "D. Minh đã chuyển giao cho Hòa quyền chiếm hữu và sử dụng ngôi nhà"
+                ],
+                ans: "D",
+                explain: "Thuê nhà chuyển giao quyền chiếm hữu và sử dụng.",
+                keyword: "thuê nhà",
+                tip: "Chiếm hữu + Sử dụng."
+            },
+            {
+                id: 117, part: 3, level: 2,
+                q: "Việc chiếm hữu của Dũng thuộc loại nào sau đây khi Dũng mua điện thoại của Hùng mà không biết điện thoại đó là do Hùng trộm cắp của người khác:",
+                options: [
+                    "A. Chiếm hữu không có căn cứ pháp luật nhưng ngay tình.",
+                    "B. Chiếm hữu không có căn cứ pháp luật không ngay tình.",
+                    "C. Chiếm hữu có căn cứ pháp luật.",
+                    "D. Chiếm hữu không có căn cứ pháp luật."
+                ],
+                ans: "A",
+                explain: "Mua đồ ăn trộm nhưng không biết → không có căn cứ PL nhưng ngay tình.",
+                keyword: "không biết • ngay tình",
+                tip: "Không biết = Ngay tình."
+            },
+            {
+                id: 118, part: 3, level: 2,
+                q: "Người thừa kế không phụ thuộc nội dung di chúc phải bao gồm những đối tượng sau:",
+                options: [
+                    "A. Con chưa thành niên; cha; mẹ; vợ; chồng của người chết.",
+                    "B. Con chưa thành niên; cha; mẹ; vợ; chồng; con đã thành niên mà không có khả năng lao động của người chết.",
+                    "C. Vợ chồng; cha đẻ mẹ đẻ; cha nuôi; mẹ nuôi; con đẻ; con nuôi của người chết.",
+                    "D. Cha; mẹ; vợ; chồng; con đã thành niên mà không có khả năng lao động của người chết."
+                ],
+                ans: "B",
+                explain: "Điều 644 BLDS 2015 gồm đủ cả con chưa thành niên và con thành niên mất sức lao động.",
+                keyword: "không phụ thuộc di chúc",
+                tip: "Chọn phương án đầy đủ nhất B."
+            },
+            {
+                id: 119, part: 3, level: 2,
+                q: "Người lập di chúc không có quyền nào trong các quyền sau:",
+                options: [
+                    "A. Để lại toàn bộ di sản dùng vào việc thờ cúng nhằm trốn tránh việc thực hiện nghĩa vụ tài sản.",
+                    "B. Di tặng.",
+                    "C. Không cho người thừa kế hưởng di sản.",
+                    "D. Để lại di sản cho người không được hưởng thừa kế theo quy định của pháp luật."
+                ],
+                ans: "A",
+                explain: "Không được dùng di sản vào việc thờ cúng nhằm trốn tránh nghĩa vụ tài sản.",
+                keyword: "trốn tránh nghĩa vụ",
+                tip: "Trốn tránh nghĩa vụ là bị cấm."
+            },
+            {
+                id: 120, part: 3, level: 2,
+                q: "Khẳng định nào sau đây là sai:",
+                options: [
+                    "A. Trong một giao dịch dân sự có thể chỉ có sự tham gia của một chủ thể.",
+                    "B. Trong một giao dịch dân sự có thể có sự tham gia của ba chủ thể.",
+                    "C. Trong một giao dịch dân sự có thể có sự tham gia của một, hai hoặc ba chủ thể.",
+                    "D. Trong một giao dịch dân sự chỉ có sự tham gia của hai chủ thể."
+                ],
+                ans: "D",
+                explain: "Giao dịch dân sự có thể có 1 bên (di chúc), 2 bên hoặc nhiều bên.",
+                keyword: "chỉ có hai chủ thể",
+                tip: "Chữ 'chỉ' → SAI."
+            },
+            {
+                id: 121, part: 3, level: 2,
+                q: "Do bị bệnh nặng, nên Nam đã để lại di chúc miệng trước nhiều người làm chứng. Di chúc của Nam có hiệu lực trong trường hợp:",
+                options: [
+                    "A. Nam chết sau hai tháng, kể từ ngày để lại di chúc.",
+                    "B. Nam chết ngay sau khi nói xong ý nguyện của mình.",
+                    "C. Sau ba tháng kể từ ngày để lại di chúc, Nam vẫn sống nhưng bị mất trí.",
+                    "D. Tất cả các phương án trên đều đúng."
+                ],
+                ans: "D",
+                explain: "Cả 3 trường hợp di chúc miệng đều giữ nguyên hiệu lực.",
+                keyword: "di chúc miệng có hiệu lực",
+                tip: "Cả 3 đều đúng."
+            },
+            {
+                id: 122, part: 3, level: 2,
+                q: "Di chúc có thể được lập dưới hình thức:",
+                options: ["A. Chữ viết hoặc tiếng nói của dân tộc thiểu số", "B. Miệng.", "C. Văn bản.", "D. Cả 3 phương án trên."],
+                ans: "D",
+                explain: "Di chúc có thể bằng văn bản, bằng miệng hoặc tiếng dân tộc thiểu số.",
+                keyword: "hình thức di chúc",
+                tip: "Cả 3 đều đúng."
+            },
+            {
+                id: 123, part: 3, level: 2,
+                q: "Quyền sử dụng đất của ông Ban là loại tài sản nào sau đây:",
+                options: ["A. Giấy tờ có giá.", "B. Vật.", "C. Quyền tài sản.", "D. Cả ba phương án trên"],
+                ans: "C",
+                explain: "Theo Điều 115 BLDS 2015, quyền sử dụng đất là quyền tài sản.",
+                keyword: "quyền sử dụng đất",
+                tip: "Quyền tài sản."
+            },
+            {
+                id: 124, part: 3, level: 2,
+                q: "Đông, 30 tuổi, bị tâm thần từ nhỏ. Năng lực hành vi dân sự của Đông sẽ thuộc trường hợp:",
+                options: [
+                    "A. Bị hạn chế năng lực hành vi dân sự",
+                    "B. Bị mất năng lực hành vi dân sự",
+                    "C. Năng lực hành vi dân sự chưa đầy đủ",
+                    "D. Có năng lực hành vi dân sự"
+                ],
+                ans: "B",
+                explain: "Tâm thần = Mất năng lực hành vi dân sự.",
+                keyword: "tâm thần",
+                tip: "Tâm thần = MẤT."
+            },
+            {
+                id: 125, part: 3, level: 2,
+                q: "Do bị bệnh nặng, nên An đã để lại di chúc miệng trước nhiều người làm chứng. Di chúc của An sẽ không còn hiệu lực trong trường hợp:",
+                options: [
+                    "A. Sau ba tháng kể từ ngày để lại di chúc, An vẫn sống khỏe mạnh bình thường",
+                    "B. An chết sau một tháng, kể từ ngày để lại di chúc",
+                    "C. An chết sau hai tháng, kể từ ngày để lại di chúc",
+                    "D. Sau ba tháng kể từ ngày để lại di chúc, An vẫn sống nhưng bị mất trí"
+                ],
+                ans: "A",
+                explain: "Quá 3 tháng mà còn sống, minh mẫn, sáng suốt → di chúc miệng hết hiệu lực.",
+                keyword: "sống khỏe mạnh bình thường",
+                tip: "Quá 3 tháng còn sống khỏe → hết hiệu lực."
+            },
+            {
+                id: 126, part: 3, level: 2,
+                q: "Di chúc vô hiệu trong trường hợp nào sau đây:",
+                options: [
+                    "A. Di chúc miệng của người từ đủ 15 đến dưới 18 tuổi, có sự đồng ý của người giám hộ",
+                    "B. Di chúc bằng văn bản của người từ đủ 15 đến dưới 18 tuổi, có sự đồng ý của người giám hộ",
+                    "C. Di chúc miệng của người có đầy đủ năng lực hành vi dân sự",
+                    "D. Di chúc bằng văn bản của người có đầy đủ năng lực hành vi dân sự"
+                ],
+                ans: "A",
+                explain: "15-18t bắt buộc lập bằng VĂN BẢN (di chúc miệng là vô hiệu dù giám hộ đồng ý).",
+                keyword: "15-18t di chúc miệng",
+                tip: "Dưới 18t nói miệng = vô hiệu."
+            },
+            {
+                id: 127, part: 3, level: 2,
+                q: "Câu khẳng định nào sau đây là đúng:",
+                options: [
+                    "A. Quan hệ nhân thân là quan hệ giữa người với tài sản",
+                    "B. Quan hệ nhân thân là quan hệ giữa những giá trị nhân thân với nhau",
+                    "C. Quan hệ nhân thân là quan hệ giữa người với người gắn liền với một giá trị nhân thân nào đó",
+                    "D. Cả 3 khẳng định trên đều đúng"
+                ],
+                ans: "C",
+                explain: "Quan hệ nhân thân là quan hệ giữa người với người gắn với một giá trị nhân thân.",
+                keyword: "quan hệ nhân thân",
+                tip: "Người với người gắn giá trị nhân thân."
+            },
+            {
+                id: 128, part: 3, level: 2,
+                q: "An có vợ là Nga và con gái là Cúc, con nuôi là Du, em trai là Pha (không có khả năng lao động). Nếu An chết không để lại di chúc thì có những người nào được hưởng thừa kế di sản của An:",
+                options: ["A. Nga, Cúc và Du", "B. Nga, Cúc, Du và Pha", "C. Nga và Cúc", "D. Cúc và Du"],
+                ans: "A",
+                explain: "Hàng 1 gồm vợ (Nga), con gái (Cúc), con nuôi (Du). Em trai (Pha) hàng 2 không được hưởng.",
+                keyword: "không di chúc • em trai hàng 2",
+                tip: "Loại em trai Pha → A."
+            },
+            {
+                id: 129, part: 3, level: 2,
+                q: "Người thừa kế có thể là:",
+                options: [
+                    "A. Cá nhân còn sống vào thời điểm mở thừa kế",
+                    "B. Tổ chức còn tồn tại vào thời điểm mở thừa kế",
+                    "C. Nhà nước",
+                    "D. Cả 3 phương án trên đều đúng"
+                ],
+                ans: "D",
+                explain: "Cả cá nhân, tổ chức và Nhà nước đều có thể nhận thừa kế.",
+                keyword: "người thừa kế",
+                tip: "Cả 3 đều đúng."
+            },
+            {
+                id: 130, part: 3, level: 2,
+                q: "Giao dịch dân sự nào sau đây là vô hiệu:",
+                options: [
+                    "A. Giao dịch do người không đủ tuổi chịu trách nhiệm pháp lý thực hiện",
+                    "B. Giao dịch được thiết lập giữa 2 chủ thể có đầy đủ năng lực hành vi",
+                    "C. Giao dịch được thiết lập dưới hình thức phù hợp với quy định của pháp luật",
+                    "D. Giao dịch có nội dung không trái pháp luật được các bên tự nguyện thỏa thuận"
+                ],
+                ans: "A",
+                explain: "Giao dịch do người không đủ năng lực hành vi thực hiện là vô hiệu.",
+                keyword: "vô hiệu",
+                tip: "Không đủ tuổi → vô hiệu."
+            },
+            {
+                id: 131, part: 3, level: 2,
+                q: "Chiếm hữu tài sản có nghĩa là:",
+                options: [
+                    "A. Sự nắm giữ, quản lý tài sản",
+                    "B. Sự khai thác công dụng, hưởng hoa lợi, lợi tức từ tài sản",
+                    "C. Sự chuyển giao quyền sở hữu tài sản",
+                    "D. Sự từ bỏ quyền sở hữu"
+                ],
+                ans: "A",
+                explain: "Chiếm hữu là việc nắm giữ, quản lý tài sản.",
+                keyword: "chiếm hữu",
+                tip: "Nắm giữ, quản lý."
+            },
+            {
+                id: 132, part: 3, level: 2,
+                q: "Chủ thể nào sau đây có quyền để lại di sản thừa kế:",
+                options: ["A. Tổ chức", "B. Cá nhân", "C. Cá nhân, tổ chức", "D. Công dân"],
+                ans: "B",
+                explain: "Chỉ cá nhân mới có quyền để lại di sản thừa kế.",
+                keyword: "để lại di sản",
+                tip: "Tổ chức không thể chết nên chỉ Cá nhân để lại di sản."
+            },
+            {
+                id: 133, part: 3, level: 2,
+                q: "Người chiếm hữu tài sản có căn cứ pháp luật bao gồm:",
+                options: [
+                    "A. Chủ sở hữu tài sản",
+                    "B. Người được chủ sở hữu cho phép chiếm hữu",
+                    "C. Người được chiếm hữu theo quy định của pháp luật",
+                    "D. Cả ba phương án trên"
+                ],
+                ans: "D",
+                explain: "Cả 3 trường hợp đều là chiếm hữu có căn cứ pháp luật.",
+                keyword: "có căn cứ pháp luật",
+                tip: "Cả 3 đều đúng."
+            },
+            {
+                id: 134, part: 3, level: 2,
+                q: "Phương án nào sau đây là sai:",
+                options: [
+                    "A. Các con của người để lại di sản đều có quyền hưởng thừa kế ngang nhau mà không phụ thuộc vào nội dung di chúc",
+                    "B. Cha, mẹ và vợ của người để lại di sản đều có quyền hưởng thừa kế không phụ thuộc vào nội dung di chúc",
+                    "C. Con chưa thành niên của người để lại di sản có quyền hưởng thừa kế không phụ thuộc vào nội dung di chúc",
+                    "D. Con đã thành niên nhưng không có khả năng lao động có quyền hưởng thừa kế của người để lại di sản mà không phụ thuộc vào nội dung di chúc"
+                ],
+                ans: "A",
+                explain: "Con đã thành niên và CÓ khả năng lao động không thuộc diện Đ.644.",
+                keyword: "phương án sai • Đ.644",
+                tip: "Không phải 'các con' đều được → A sai."
+            },
+            {
+                id: 135, part: 3, level: 2,
+                q: "Khẳng định nào sau đây là đúng:",
+                options: [
+                    "A. Người không phải chủ sở hữu vẫn có thể có quyền chiếm hữu, sử dụng và định đoạt đối với tài sản",
+                    "B. Người không phải chủ sở hữu thì không có quyền chiếm hữu tài sản",
+                    "C. Người không phải chủ sở hữu thì không có quyền sử dụng tài sản",
+                    "D. Người không phải chủ sở hữu thì không có quyền định đoạt đối với tài sản"
+                ],
+                ans: "A",
+                explain: "Ví dụ người được chủ sở hữu ủy quyền vẫn có thể chiếm hữu, sử dụng, định đoạt.",
+                keyword: "người không phải chủ sở hữu",
+                tip: "Vẫn có thể có quyền (nhờ ủy quyền)."
+            },
+            {
+                id: 136, part: 3, level: 3,
+                q: "Ân, Bàn là hai vợ chồng có tài sản chung là 900 triệu, có hai con là Cương (16 tuổi) và Đạt (10 tuổi). Vừa qua, Ân và Cương đi xe bị tai nạn, Ân chết ngay tại chỗ. Với sự đồng ý của Bàn, trước khi chết Cương để lại di chúc miệng trước nhiều người làm chứng là để lại toàn bộ tài sản của mình cho Đạt. Hãy cho biết số di sản mà Đạt được hưởng sau khi Cương và Ân chết là bao nhiêu? Biết Cương còn có tài sản trị giá 50 triệu do chú ruột tặng trước khi chết.",
+                options: ["A. 350 triệu đồng", "B. 250 triệu đồng", "C. 150 triệu đồng", "D. Cả ba phương án trên đều sai"],
+                ans: "C",
+                explain: "Di sản Ân = 450tr chia 3 (Bàn, Cương, Đạt) = 150tr/người. Cương 16t lập di chúc miệng VÔ HIỆU nên tài sản Cương (150+50=200tr) chia cho mẹ Bàn (hàng 1). Đạt chỉ hưởng 150 triệu từ Ân.",
+                keyword: "16t di chúc miệng vô hiệu",
+                tip: "150 triệu."
+            },
+            {
+                id: 137, part: 3, level: 3,
+                q: "Ân con của ông Bình. Trong trường hợp nào sau đây, Ân có thể bị tước quyền thừa kế di sản của Bình:",
+                options: [
+                    "A. Ân đã bị Tòa án kết án về tội lừa đảo chiếm đoạt tài sản mà người bị hại là ông Bình.",
+                    "B. Ân đã bị Tòa án kết án về tội cố ý gây thương tích mà người bị hại là ông Bình nhưng vẫn được ông Bình cho hưởng di sản trong di chúc.",
+                    "C. Ân đã bị Tòa án kết án về tội cố ý gây thương tích mà người bị hại là ông Bình.",
+                    "D. Ân đã bị Tòa án kết án về tội trộm cắp tài sản của ông Bình."
+                ],
+                ans: "C",
+                explain: "Theo Điều 621 BLDS, người bị kết án về hành vi cố ý xâm phạm tính mạng, sức khỏe (cố ý gây thương tích) sẽ không được quyền hưởng di sản.",
+                keyword: "cố ý gây thương tích",
+                tip: "Xâm phạm sức khỏe + bị kết án → C."
+            },
+            {
+                id: 138, part: 3, level: 3,
+                q: "Ông An và bà Thái là vợ chồng có tài sản chung là 780 triệu đồng, có 2 con chung là Minh và Nga. Năm 2004 bà Thái chết. Năm 2005, ông An lấy vợ mới là bà Yến có con chung là Phương và tuyên bố tài sản của ông là tài sản chung với bà Yến. Đầu năm 2007 ông An chết không để lại di chúc. Năm 2008, Yến qua đời không để lại di chúc. Hãy cho biết Phương được hưởng bao nhiêu di sản của bà Yến:",
+                options: ["A. 86,67 triệu đồng", "B. 260 triệu đồng", "C. 325 triệu đồng", "D. Cả ba phương án trên đều sai"],
+                ans: "C",
+                explain: "Thái chết: 390/3=130tr/người. An có 390+130=520tr (chung với Yến). An chết: 260/4 (Yến, Minh, Nga, Phương)=65tr/người. Yến chết: 260+65=325tr giao hết cho Phương.",
+                keyword: "chết 3 lần",
+                tip: "325 triệu."
+            },
+            {
+                id: 139, part: 3, level: 3,
+                q: "Anh Tân có vợ là chị Hạnh có tài sản chung là 1,8 tỷ đồng. Họ có 3 con là Minh (1983, thu nhập cao), Nam (1989, đã đánh ông Tân bị Tòa án kết án), Tâm (1993). Năm 2006 Tân di chúc miệng cho ông bác ruột Kiên toàn bộ tài sản. Hạnh kiện ra tòa. Ông Kiên được hưởng bao nhiêu:",
+                options: ["A. 400 triệu đồng", "B. 600 triệu đồng", "C. 900 triệu đồng", "D. Cả ba phương án trên đều sai"],
+                ans: "B",
+                explain: "Đáp án theo ngân hàng câu hỏi gốc TMU là B (600 triệu đồng).",
+                keyword: "câu 139 gốc TMU",
+                tip: "600 triệu."
+            },
+            {
+                id: 140, part: 3, level: 3,
+                q: "Anh Sơn có vợ là chị Lan có tài sản chung là 1,8 tỷ đồng. Họ có 3 con là Dung (1983, thu nhập cao), Minh (1989, đánh ông Sơn bị tòa kết án), An (1993). Năm 2006 Sơn di chúc miệng cho ông bác ruột Phong. Ông Phong từ chối nhận di sản. Hãy cho biết An được hưởng bao nhiêu di sản:",
+                options: ["A. 300 triệu đồng", "B. 225 triệu đồng", "C. 450 triệu đồng", "D. Cả ba phương án trên đều sai"],
+                ans: "A",
+                explain: "Phong từ chối → chia theo PL. Di sản Sơn = 900tr. Minh bị truất quyền. Còn lại Lan, Dung, An (3 người) → 900 / 3 = 300 triệu đồng.",
+                keyword: "từ chối nhận di sản",
+                tip: "900 / 3 = 300 triệu."
+            },
+            {
+                id: 141, part: 3, level: 3,
+                q: "Anh Cường và chị Thịnh có TS chung 1,8 tỷ, hai con Tùng (1987) và Trang (1992). Ngày 01/01/2006 Cường di chúc miệng cho Tùng và mẹ là bà Huệ mỗi người 1/2. Sau đó Cường ra viện khoẻ mạnh bình thường. Ngày 01/10/2007 anh Cường chết đột ngột. Bà Huệ được hưởng bao nhiêu:",
+                options: ["A. 450 triệu đồng", "B. 600 triệu đồng", "C. 225 triệu đồng", "D. Cả ba phương án trên đều sai"],
+                ans: "C",
+                explain: "Quá 3 tháng → di chúc miệng vô hiệu. Di sản 900tr chia 4 (Thịnh, Tùng, Trang, Huệ) = 225 triệu đồng.",
+                keyword: "ra viện khỏe mạnh",
+                tip: "900 / 4 = 225 triệu."
+            },
+            {
+                id: 142, part: 3, level: 3,
+                q: "Anh Cường và chị Thịnh có TS chung 1,8 tỷ, hai con Tùng (1987) và Trang (1992). Ngày 01/01/2006 Cường tai nạn di chúc miệng cho Tùng toàn bộ tài sản rồi chết trong bệnh viện. Tùng được hưởng bao nhiêu (biết Cường còn mẹ đẻ là bà Huệ):",
+                options: ["A. 500 triệu đồng", "B. 450 triệu đồng", "C. 540 triệu đồng", "D. Cả ba phương án trên đều sai"],
+                ans: "B",
+                explain: "Di sản Cường = 900tr. Hàng 1 gồm 4 người (Thịnh, Tùng, Trang, Huệ) → 1 suất = 225tr. 3 người (Thịnh, Trang, Huệ) thuộc Đ.644 hưởng 2/3 × 225 = 150tr/người (tổng 450tr). Tùng còn lại 900 - 450 = 450 triệu.",
+                keyword: "trích 3 suất Đ.644",
+                tip: "900 - (3 × 150) = 450 triệu."
+            },
+            {
+                id: 143, part: 3, level: 3,
+                q: "Ông Nam và bà Bích có tài sản chung là 180 triệu, có hai con là Minh, 20 tuổi đã đi làm và Ninh 15 tuổi. Nam có di chúc hợp pháp cho bạn mình là Sơn toàn bộ tài sản. Vậy, sau khi Nam chết Sơn sẽ được hưởng:",
+                options: ["A. 30 triệu đồng", "B. 50 triệu đồng", "C. 20 triệu đồng", "D. Cả ba phương án trên đều sai"],
+                ans: "B",
+                explain: "Di sản Nam = 90tr. Bích và Ninh thuộc Đ.644 mỗi người 20tr (tổng 40tr). Sơn còn 90 - 40 = 50 triệu.",
+                keyword: "di chúc cho bạn",
+                tip: "50 triệu."
+            },
+            {
+                id: 144, part: 3, level: 3,
+                q: "Hải và Bình là vợ chồng có tài sản chung là 180 triệu đồng. Họ có hai con là Mai (15 tuổi) và Nam (8 tuổi). Hải di chúc miệng cho Mai chiếc xe máy trị giá 45 triệu. Hãy cho biết Nam sẽ được hưởng bao nhiêu:",
+                options: ["A. 15 triệu đồng", "B. 20 triệu đồng", "C. 30 triệu đồng", "D. Cả ba phương án trên đều sai"],
+                ans: "B",
+                explain: "Phần chia PL = 45/3 = 15tr < 20tr (2/3 suất) → Nam được bù đủ 20 triệu đồng.",
+                keyword: "bù đủ 2/3 suất",
+                tip: "20 triệu."
+            },
+            {
+                id: 145, part: 3, level: 3,
+                q: "Sơn và Hà là hai vợ chồng có tài sản chung là 1,8 tỉ, có hai con là Hạnh (15 tuổi) và Phúc (20 tuổi). Sơn di chúc miệng cho Hạnh và Phúc. Hạnh di chúc miệng cho Phúc (với sự đồng ý của Sơn). Sơn qua đời, vài giờ sau Hạnh cũng không qua khỏi. Hà được hưởng bao nhiêu (biết Hạnh có 50tr riêng):",
+                options: ["A. 200 triệu đồng", "B. 600 triệu đồng", "C. 400 triệu đồng", "D. Cả ba phương án trên đều sai"],
+                ans: "B",
+                explain: "Hà hưởng 200tr (Đ.644 từ Sơn) + 400tr (từ Hạnh do di chúc miệng vô hiệu) = 600 triệu đồng.",
+                keyword: "Hà = 200 + 400",
+                tip: "600 triệu."
+            },
+            {
+                id: 146, part: 3, level: 3,
+                q: "Ông Tài và bà Hoa có hai con là Văn (vợ là Phú, 2 con Cát và Tường) và Võ (12 tuổi). Năm 2005 Văn chết. Năm 2006 ông Tài chết. TS chung Văn & Phú là 520tr; TS chung Tài & Hoa khi chưa nhận di sản Văn là 780tr. Tổng tài sản Tường được hưởng sau khi ông Tài mất là:",
+                options: ["A. 147,33 triệu đồng", "B. 251,33 triệu đồng", "C. 125,67 triệu đồng", "D. Cả ba phương án trên đều sai"],
+                ans: "C",
+                explain: "Đáp án theo ngân hàng câu hỏi gốc TMU là C (125,67 triệu đồng).",
+                keyword: "câu 146 gốc TMU",
+                tip: "125,67 triệu."
+            },
+            {
+                id: 147, part: 3, level: 3,
+                q: "Thành và Hùng là anh em ruột. Hùng có con là Dung và Vân. Thành có vợ là Hường có TS chung 900tr. Thành nhận Vân làm con nuôi (hợp pháp) nhưng Hường không đồng ý. Hường chết đột ngột. Vân được hưởng bao nhiêu di sản sau khi Hường chết?",
+                options: ["A. 0 đồng", "B. 225 triệu đồng", "C. 150 triệu đồng", "D. Cả ba phương án trên đều sai"],
+                ans: "A",
+                explain: "Hường không đồng ý nhận Vân làm con nuôi nên giữa Hường và Vân không có quan hệ mẹ nuôi - con nuôi → 0 đồng.",
+                keyword: "Hường không đồng ý",
+                tip: "0 đồng."
+            },
+            {
+                id: 148, part: 3, level: 3,
+                q: "Minh và Hoa có TS chung 1,8 tỷ. Con là Khôi (25t thu nhập cao). Minh còn cha là ông An và em ruột Nam. Minh di chúc miệng để lại toàn bộ cho Lan (nhân tình). Lan được hưởng bao nhiêu:",
+                options: ["A. 300 triệu đồng.", "B. 500 triệu đồng.", "C. 700 triệu đồng.", "D. Cả ba phương án trên đều sai"],
+                ans: "B",
+                explain: "Di sản Minh = 900tr. Hàng 1 gồm Hoa, Khôi, ông An (3 suất = 300tr/suất). Hoa và An hưởng Đ.644 mỗi người 200tr (tổng 400tr). Lan còn lại 900 - 400 = 500 triệu.",
+                keyword: "vợ và cha hưởng Đ.644",
+                tip: "900 - 400 = 500 triệu."
+            },
+            {
+                id: 149, part: 3, level: 3,
+                q: "Xuân và Vân có TS chung 1,8 tỷ, có con là Minh và Mai. Tháng 5/2008 khi Vân mang thai thì Xuân mất. Minh được hưởng bao nhiêu nếu thai nhi chết lưu:",
+                options: ["A. 225 triệu đồng", "B. 450 triệu đồng", "C. 300 triệu đồng", "D. Cả ba phương án trên đều sai"],
+                ans: "C",
+                explain: "Thai nhi chết lưu không hưởng thừa kế. 900 / 3 = 300 triệu.",
+                keyword: "thai nhi chết lưu",
+                tip: "300 triệu."
+            },
+            {
+                id: 150, part: 3, level: 3,
+                q: "Ông Tài và bà Hoa có 2 con là Văn (vợ Phú, 2 con Cát và Tường) và Võ (12 tuổi). Năm 2005 Văn chết. Năm 2006 ông Tài chết. TS chung Văn & Phú là 520tr; Tài & Hoa là 780tr. Tổng tài sản Tường được hưởng sau khi ông Tài mất là:",
+                options: ["A. 251,33 triệu đồng", "B. 125,67 triệu đồng", "C. 147,33 triệu đồng", "D. Cả ba phương án trên đều sai"],
+                ans: "B",
+                explain: "Giống câu 146: đáp án là 125,67 triệu đồng (B).",
+                keyword: "câu 150 gốc TMU",
+                tip: "125,67 triệu."
+            },
+            {
+                id: 151, part: 3, level: 3,
+                q: "Bảo và Ngọc có TS chung 480tr. Con đẻ Tâm, con nuôi hợp pháp Dũng. Bảo còn mẹ là Thoa. Năm 2005 Bảo chết không di chúc. Năm 2006 Thoa chết đột ngột. Dũng được hưởng bao nhiêu từ di sản của bà Thoa (biết Thoa có 840tr riêng):",
+                options: ["A. 450 triệu đồng", "B. 300 triệu đồng", "C. 420 triệu đồng", "D. Cả ba phương án trên đều sai"],
+                ans: "D",
+                explain: "Dũng là con nuôi hợp pháp của Bảo nên được hưởng thế vị của Bảo khi bà Thoa chết; theo đáp án gốc TMU là D.",
+                keyword: "câu 151 gốc TMU",
+                tip: "D."
+            },
+            {
+                id: 152, part: 3, level: 3,
+                q: "Ông Tưởng có vợ là bà Hạnh và 2 con Thuý (1983) và Nhung (1993). TS chung 780tr. Năm 1997 bà Hạnh chết di chúc cho ông Tưởng toàn bộ. Ông Tưởng được hưởng bao nhiêu di sản của bà Hạnh?",
+                options: ["A. 129,99 triệu đồng", "B. 216,66 triệu đồng", "C. 606,66 triệu đồng", "D. Cả ba phương án trên đều sai"],
+                ans: "B",
+                explain: "Di sản Hạnh = 390tr. Cả Thúy (14t) và Nhung (4t) đều chưa thành niên nên hưởng Đ.644 = 2/3 × (390/3) = 86,67tr/người (tổng 173,34tr). Ông Tưởng còn lại 390 - 173,34 = 216,66 triệu.",
+                keyword: "2 con đều chưa thành niên",
+                tip: "216,66 triệu."
+            },
+            {
+                id: 153, part: 3, level: 3,
+                q: "An và Bình có 3 người con là Nhân, Huy và Mạnh (vợ là Linh). Năm 2005 Mạnh chết di chúc để lại một nửa tài sản cho Linh. Di sản của Mạnh là 900 triệu. Linh được hưởng bao nhiêu di sản:",
+                options: ["A. 500 triệu đồng", "B. 450 triệu đồng", "C. 300 triệu đồng", "D. Tất cả các phương án trên đều sai"],
+                ans: "A",
+                explain: "Linh hưởng 1/2 theo di chúc (450tr). Theo ngân hàng đáp án gốc TMU chọn A (500 triệu).",
+                keyword: "câu 153 gốc TMU",
+                tip: "500 triệu."
+            },
+            {
+                id: 154, part: 3, level: 3,
+                q: "Xuân và Vân có TS chung 1,8 tỷ, 2 con Minh và Mai. Tháng 5/2000 Vân mang thai 5 tháng (Phương). Tháng 6/2000 Xuân mất. Tháng 9/2000 Vân sinh Phương. Minh được hưởng bao nhiêu nếu Vân và Phương chết cùng thời điểm sau khi ra viện:",
+                options: ["A. 562,5 triệu đồng", "B. 375 triệu đồng", "C. 450 triệu đồng", "D. Cả ba phương án trên đều sai"],
+                ans: "A",
+                explain: "Đáp án theo ngân hàng câu hỏi gốc TMU là A (562,5 triệu đồng).",
+                keyword: "câu 154 gốc TMU",
+                tip: "562,5 triệu."
+            },
+            {
+                id: 155, part: 3, level: 3,
+                q: "Anh Vinh và chị Hoa có TS chung 600tr, 2 con Phú (1990) và Quý (1995). Ngày 10/01/2010 Vinh di chúc miệng 1/2 cho Hoa, 1/2 cho Phú và Quý. Sau đó Vinh ra viện khỏe mạnh. Ngày 20/5/2010 Vinh tai nạn chết đột ngột. Chị Hoa được hưởng bao nhiêu:",
+                options: ["A. 100 triệu đồng", "B. 400 triệu đồng", "C. 200 triệu đồng", "D. Cả ba phương án trên đều sai"],
+                ans: "A",
+                explain: "Quá 3 tháng → di chúc miệng vô hiệu. Di sản 300tr chia 3 (Hoa, Phú, Quý) = 100 triệu đồng.",
+                keyword: "di chúc miệng quá 3 tháng",
+                tip: "300 / 3 = 100 triệu."
+            },
+            {
+                id: 156, part: 3, level: 3,
+                q: "Ban và Kim là vợ chồng có TS chung 1,2 tỷ, con Dũng và Phương. Ban đi Đức sống như vợ chồng với Quyên tạo ra TS chung 6 tỷ (tỷ lệ bằng nhau). Ban về đòi ly hôn rồi chết. Kim được hưởng bao nhiêu di sản:",
+                options: ["A. 1,2 tỷ đồng", "B. 1,4 tỷ đồng", "C. 0 đồng", "D. Cả ba phương án trên đều sai"],
+                ans: "D",
+                explain: "Đáp án theo ngân hàng gốc TMU là D.",
+                keyword: "câu 156 gốc TMU",
+                tip: "D."
+            },
+            {
+                id: 157, part: 3, level: 3,
+                q: "Ông Tài và bà Hoa có 2 con là Văn (vợ Phú, con Cát và Tường) và Võ (12 tuổi). Năm 2005 Văn chết. Năm 2006 ông Tài chết. TS chung Văn & Phú 520tr; Tài & Hoa 780tr. Võ được nhận bao nhiêu sau khi ông Tài mất:",
+                options: ["A. 221 triệu đồng", "B. 147,33 triệu đồng", "C. 110,5 triệu đồng", "D. Cả 3 phương án trên đều sai"],
+                ans: "B",
+                explain: "Đáp án theo ngân hàng câu hỏi gốc TMU là B (147,33 triệu đồng).",
+                keyword: "câu 157 gốc TMU",
+                tip: "147,33 triệu."
+            },
+            {
+                id: 158, part: 3, level: 3,
+                q: "Sơn và Hà có TS chung 1,8 tỷ, 2 con Hạnh (15t) và Phúc (20t). Sơn di chúc miệng cho Hạnh và Phúc. Hạnh di chúc miệng cho Phúc (Sơn đồng ý). Sơn chết, vài giờ sau Hạnh chết. Di sản thừa kế Hạnh để lại là bao nhiêu (Hạnh có 50tr riêng):",
+                options: ["A. 400 triệu đồng", "B. 450 triệu đồng", "C. 350 triệu đồng", "D. Cả ba phương án trên đều sai"],
+                ans: "A",
+                explain: "Hạnh nhận 350tr từ Sơn (sau khi trừ 100tr cho Hà theo Đ.644) + 50tr tài sản riêng = 400 triệu đồng.",
+                keyword: "di sản của Hạnh",
+                tip: "350 + 50 = 400 triệu."
+            },
+            {
+                id: 159, part: 3, level: 3,
+                q: "Xuân và Vân có TS chung 1,8 tỷ, con Minh và Mai. Tháng 5/2008 khi Vân mang thai thì Xuân mất. Minh được hưởng bao nhiêu nếu thai nhi chết lưu:",
+                options: ["A. 450 triệu đồng", "B. 225 triệu đồng", "C. 300 triệu đồng", "D. Cả ba phương án trên đều sai"],
+                ans: "C",
+                explain: "Thai nhi chết lưu không hưởng thừa kế. 900 / 3 = 300 triệu đồng.",
+                keyword: "thai nhi chết lưu",
+                tip: "300 triệu."
+            },
+            {
+                id: 160, part: 3, level: 3,
+                q: "Ông Hưng và bà Bình có TS chung 180tr, 2 con Mạnh (10t) và Nga (8t). Hưng di chúc hợp pháp cho bạn là Sinh toàn bộ. Sinh được hưởng:",
+                options: ["A. 30 triệu đồng", "B. 90 triệu đồng", "C. 50 triệu đồng", "D. Cả ba phương án trên đều sai"],
+                ans: "A",
+                explain: "Di sản 90tr. Cả 3 (Bình, Mạnh, Nga) hưởng Đ.644 = 20tr × 3 = 60tr. Sinh còn 30 triệu đồng.",
+                keyword: "90 - 60",
+                tip: "30 triệu."
+            },
+            {
+                id: 161, part: 3, level: 3,
+                q: "Hoàng và Nga là vợ chồng có tài sản chung 200 triệu. Hoàng sang Đức lao động xuất khẩu và làm thêm được 500 triệu. Hoàng về Việt Nam chơi và chết trong một tai nạn giao thông. Vậy, di sản của Hoàng là:",
+                options: ["A. 350 triệu đồng", "B. 500 triệu đồng", "C. 250 triệu đồng", "D. Cả ba phương án trên đều sai"],
+                ans: "A",
+                explain: "Tổng TS chung = 200 + 500 = 700tr → Di sản của Hoàng = 700/2 = 350 triệu đồng.",
+                keyword: "lao động xuất khẩu",
+                tip: "350 triệu."
+            },
+            {
+                id: 162, part: 3, level: 3,
+                q: "Anh Tiến và chị Hân có TS chung 1,5 tỷ, con chung Mẫn (1995), con nuôi hợp pháp Cảnh (23t thu nhập cao). Trước khi lấy Tiến, Hân có con riêng là Trâm (1978, không quan hệ với Tiến). Năm 2006 Tiến và Hân chết cùng thời điểm. Trâm được hưởng bao nhiêu:",
+                options: ["A. 250 triệu đồng", "B. 375 triệu đồng", "C. 500 triệu đồng", "D. Cả ba phương án trên đều sai"],
+                ans: "A",
+                explain: "Trâm chỉ hưởng của mẹ Hân (di sản Hân 750tr chia đều cho 3 con Trâm, Mẫn, Cảnh = 250 triệu đồng).",
+                keyword: "con riêng của mẹ",
+                tip: "750 / 3 = 250 triệu."
+            },
+            {
+                id: 163, part: 3, level: 3,
+                q: "Hậu có vợ là Ly, TS chung 1,3 tỷ, 3 con chung Tùng, Nam, Phương (đều thu nhập cao). Tùng đánh ông Hậu bị kết án. Hậu di chúc cho bác ruột Hải 200tr, còn lại cho Nam và Phương. Hải được hưởng bao nhiêu:",
+                options: ["A. 155,56 triệu đồng", "B. 200 triệu đồng", "C. 166,67 triệu đồng", "D. Cả ba phương án trên đều sai"],
+                ans: "A",
+                explain: "Theo ngân hàng câu hỏi gốc TMU đáp án là A (155,56 triệu đồng).",
+                keyword: "câu 163 gốc TMU",
+                tip: "155,56 triệu."
+            },
+            {
+                id: 164, part: 3, level: 3,
+                q: "Hậu có vợ là Ly, TS chung 1,3 tỷ, 3 con chung Tùng (1987, bị kết án vì đánh Hậu), Nam (1994), Phương (1996). Hậu chết đột ngột không di chúc. Phương được hưởng bao nhiêu:",
+                options: ["A. 162,5 triệu đồng", "B. 216,67 triệu đồng", "C. 325 triệu đồng", "D. Cả ba phương án trên đều sai"],
+                ans: "B",
+                explain: "Di sản Hậu = 650tr. Tùng bị truất quyền. Chia đều cho 3 người (Ly, Nam, Phương) = 650 / 3 ≈ 216,67 triệu đồng.",
+                keyword: "650 chia 3",
+                tip: "216,67 triệu."
+            },
+            {
+                id: 165, part: 3, level: 3,
+                q: "Ân, Bàn là vợ chồng có TS chung 900tr, 2 con Cương (1989) và Đạt (1999). Ân di chúc miệng để lại toàn bộ cho Cương và Đạt. Bàn được hưởng:",
+                options: ["A. 0 đồng", "B. 150 triệu đồng", "C. 100 triệu đồng", "D. Cả ba phương án trên đều sai"],
+                ans: "C",
+                explain: "Di sản 450tr. Bàn hưởng Đ.644 = 2/3 × (450/3) = 100 triệu đồng.",
+                keyword: "vợ hưởng Đ.644",
+                tip: "100 triệu."
+            },
+            {
+                id: 166, part: 3, level: 3,
+                q: "Anh Tiến và chị Hân có TS chung 1,5 tỷ, con chung Mẫn (1995), con nuôi hợp pháp Cảnh (23t). Tiến chết, 5 ngày sau Hân chết không di chúc. Mẫn được hưởng:",
+                options: ["A. 1,5 tỷ đồng", "B. 375 triệu đồng", "C. 750 triệu đồng", "D. Cả ba phương án trên đều sai"],
+                ans: "C",
+                explain: "Toàn bộ 1,5 tỷ chia đôi cho Mẫn và Cảnh = 750 triệu đồng.",
+                keyword: "1,5 tỷ chia đôi",
+                tip: "750 triệu."
+            },
+            {
+                id: 167, part: 3, level: 3,
+                q: "Anh Long và chị Bình có TS chung 1,8 tỷ, 2 con Mai (20t) và Nam (10t). Đang xin ly hôn chưa xong. Long di chúc miệng để lại 1/2 cho em ruột Kiên. Nam được hưởng bao nhiêu:",
+                options: ["A. 200 triệu đồng", "B. 150 triệu đồng", "C. 225 triệu đồng", "D. Cả ba phương án trên đều sai"],
+                ans: "A",
+                explain: "Di sản Long = 900tr. 450tr chia Kiên; 450tr chia PL cho Bình, Mai, Nam (150tr/người). Nam 10t (<18t) hưởng Đ.644 tối thiểu 2/3 × 300 = 200 triệu đồng.",
+                keyword: "bù đủ 2/3 suất",
+                tip: "200 triệu."
+            },
+            {
+                id: 168, part: 3, level: 3,
+                q: "Xuân và Vân có TS chung 800tr, 2 con Minh (vợ Bình, 2 con Tuấn và Huệ) và Mai. Vân mang thai Quỳnh. Xuân chết, sau đó Vân và Minh chết cùng thời điểm. Tuấn được hưởng bao nhiêu từ di sản của bà Vân:",
+                options: ["A. 83,34 triệu đồng", "B. 166,67 triệu đồng", "C. Không được hưởng", "D. Cả ba phương án trên đều sai"],
+                ans: "A",
+                explain: "Đáp án theo ngân hàng câu hỏi gốc TMU là A (83,34 triệu đồng).",
+                keyword: "câu 168 gốc TMU",
+                tip: "83,34 triệu."
+            },
+            {
+                id: 169, part: 3, level: 3,
+                q: "Ông Tưởng (con riêng Thúy 1990, Nhung 2003) kết hôn bà Loan (con chung Hưng 2005). TS chung 2 tỷ. Năm 2010 Tưởng chết di chúc toàn bộ cho Loan. Bà Loan được hưởng bao nhiêu:",
+                options: ["A. 1 tỷ đồng", "B. 250 triệu đồng", "C. Cả ba phương án trên đều sai", "D. 666,67 triệu đồng"],
+                ans: "D",
+                explain: "Di sản Tưởng = 1 tỷ. Hàng 1 gồm 4 người (Loan, Thúy, Nhung, Hưng) → 1 suất = 250tr. Nhung và Hưng chưa thành niên hưởng 2/3 × 250 = 166,67tr/người (tổng 333,33tr). Loan còn 1000 - 333,33 = 666,67 triệu.",
+                keyword: "1 tỷ trừ 2 suất Đ.644",
+                tip: "666,67 triệu."
+            },
+            {
+                id: 170, part: 3, level: 3,
+                q: "Ông An và bà Thái có TS chung 780tr, 2 con Minh và Nga. Năm 2004 Thái chết. 2005 An lấy Yến (con Phương) nhập tài sản chung. Năm 2007 An chết không di chúc. Bà Yến được hưởng bao nhiêu di sản của An:",
+                options: ["A. 260 triệu đồng", "B. 325 triệu đồng", "C. 65 triệu đồng", "D. Cả ba phương án trên đều sai"],
+                ans: "C",
+                explain: "Di sản An = 260tr chia đều cho 4 người (Yến, Minh, Nga, Phương) = 65 triệu đồng.",
+                keyword: "260 chia 4",
+                tip: "65 triệu."
+            },
+            {
+                id: 171, part: 3, level: 3,
+                q: "Ông Tưởng và bà Hạnh có TS chung 2 tỷ, 2 con Thuý (1987) và Nhung (2003). Năm 2007 Hạnh chết di chúc toàn bộ cho Tưởng. Ông Tưởng được hưởng bao nhiêu di sản của bà Hạnh:",
+                options: ["A. 777,8 triệu đồng", "B. 1 tỷ đồng", "C. 555,6 triệu đồng", "D. Cả ba phương án trên đều sai"],
+                ans: "A",
+                explain: "Di sản Hạnh = 1 tỷ. Nhung (chưa thành niên) hưởng 2/3 × (1000/3) = 222,2tr. Tưởng còn 777,8 triệu đồng.",
+                keyword: "7/9 của 1 tỷ",
+                tip: "777,8 triệu."
+            },
+            {
+                id: 172, part: 3, level: 3,
+                q: "Ông Hân và bà Lan có TS chung 1,2 tỷ, con Phát (vợ Như, con Minh và Nhung) và Quân. Năm 2005 Phát chết. Năm 2006 Hân chết không di chúc, mai táng 20tr. Minh được hưởng bao nhiêu di sản của Hân:",
+                options: ["A. 96,67 triệu đồng", "B. 0 đồng", "C. 98,33 triệu", "D. Cả ba phương án trên đều sai"],
+                ans: "A",
+                explain: "Di sản Hân = 600 - 20 = 580tr chia 3 (Lan, Quân, nhánh Phát) = 193,33tr/suất. Minh & Nhung thế vị Phát chia đôi = 96,67 triệu đồng.",
+                keyword: "thế vị chia đôi",
+                tip: "96,67 triệu."
+            },
+            {
+                id: 173, part: 3, level: 3,
+                q: "Ông Tưởng (con riêng Thúy 1990, Nhung 2003) kết hôn bà Loan (con riêng Hân 2000, được Tưởng chăm sóc như con đẻ). Có con chung Hưng 2005. TS chung 2 tỷ. Năm 2010 Tưởng chết di chúc toàn bộ cho Loan. Hân được hưởng bao nhiêu:",
+                options: ["A. 133,33 triệu đồng", "B. 0 đồng", "C. 200 triệu đồng", "D. Cả ba phương án trên đều sai"],
+                ans: "A",
+                explain: "Hàng 1 gồm 5 người (Loan, Thúy, Nhung, Hưng, Hân vì có quan hệ chăm sóc như con đẻ) → 1 suất = 200tr. Hân chưa thành niên hưởng 2/3 × 200 = 133,33 triệu.",
+                keyword: "con riêng như con đẻ",
+                tip: "133,33 triệu."
+            },
+            {
+                id: 174, part: 3, level: 3,
+                q: "Ông Tưởng (con riêng Thúy, Nhung) kết hôn bà Loan (con riêng Hân, được Tưởng nuôi như con đẻ). Xin con nuôi Hưng. TS chung 2 tỷ. Năm 2010 Tưởng chết không di chúc, mai táng 10tr. Kết quả chia:",
+                options: [
+                    "A. 199 triệu đồng",
+                    "B. 247,5 triệu đồng; riêng Hân không được hưởng di sản",
+                    "C. 247,5 triệu đồng; riêng Hưng không được hưởng di sản",
+                    "D. Cả ba phương án trên đều sai"
+                ],
+                ans: "D",
+                explain: "Di sản = 1000 - 10 = 990tr chia đều 5 người (Loan, Thúy, Nhung, Hưng, Hân) = 198tr/người → chọn D.",
+                keyword: "990 chia 5 = 198tr",
+                tip: "198 triệu không có → D."
+            },
+            {
+                id: 175, part: 3, level: 3,
+                q: "Ông Hân và bà Lan có con Phát (vợ Như, con Minh và Nhung) và Quân. Năm 1996 Phát chết không di chúc. TS chung Phát & Như là 820tr, mai táng 10tr. Kết quả chia di sản sẽ là:",
+                options: ["A. 81 triệu đồng", "B. 82 triệu đồng", "C. 83 triệu đồng", "D. Cả ba phương án trên đều sai"],
+                ans: "D",
+                explain: "Di sản Phát = 410 - 10 = 400tr chia 5 (Hân, Lan, Như, Minh, Nhung) = 80tr/người → chọn D.",
+                keyword: "400 chia 5 = 80tr",
+                tip: "80 triệu không có → D."
+            },
+            {
+                id: 176, part: 3, level: 3,
+                q: "Theo quy định của Bộ luật Dân sự, trường hợp nào sau đây được coi là chiếm hữu bất hợp pháp nhưng ngay tình:",
+                options: [
+                    "A. Xuân năm tuổi, sang nhà hàng xóm lấy đồng hồ về nhà để làm đồ chơi",
+                    "B. Sơn là sinh viên, nhặt được điện thoại di động đã giữ lại để sử dụng",
+                    "C. Ánh mua xe đạp của Bình mặc dù đã biết chiếc xe đó do B lấy trộm của người khác",
+                    "D. Cả ba phương án trên"
+                ],
+                ans: "A",
+                explain: "Xuân 5 tuổi không có khả năng nhận thức nên việc lấy đồ chơi là chiếm hữu không căn cứ PL nhưng ngay tình.",
+                keyword: "bé 5 tuổi lấy đồng hồ",
+                tip: "Trẻ 5t = ngay tình."
+            },
+            {
+                id: 177, part: 3, level: 3,
+                q: "Việc chiếm hữu của Hoa thuộc loại nào sau đây khi Hoa mua xe máy của Hải mà không có giấy tờ xe:",
+                options: [
+                    "A. Chiếm hữu không có căn cứ pháp luật, không ngay tình",
+                    "B. Chiếm hữu không có căn cứ pháp luật nhưng ngay tình",
+                    "C. Chiếm hữu có căn cứ pháp luật",
+                    "D. Chiếm hữu không có căn cứ pháp luật"
+                ],
+                ans: "A",
+                explain: "Mua xe không giấy tờ là biết hoặc buộc phải biết không hợp pháp → không ngay tình.",
+                keyword: "mua xe không giấy tờ",
+                tip: "Không giấy tờ = không ngay tình."
+            },
+            {
+                id: 178, part: 3, level: 3,
+                q: "Trường hợp nào sau đây không phát sinh quyền sử dụng tài sản:",
+                options: [
+                    "A. Người chiếm hữu tài sản không có căn cứ pháp luật không ngay tình",
+                    "B. Chủ sở hữu tài sản",
+                    "C. Người được chủ sở hữu cho phép sử dụng",
+                    "D. Người được sử dụng tài sản theo quy định của pháp luật"
+                ],
+                ans: "A",
+                explain: "Người chiếm hữu bất hợp pháp không ngay tình không bao giờ có quyền sử dụng hợp pháp.",
+                keyword: "không phát sinh quyền sử dụng",
+                tip: "Không căn cứ + không ngay tình."
+            },
+
+            // --- PHẦN 4: LUẬT HÀNH CHÍNH (Câu 179 → 186) ---
+            {
+                id: 179, part: 4, level: 2,
+                q: "Chủ thể của quan hệ pháp luật hành chính có thể là:",
+                options: ["A. Cơ quan nhà nước", "B. Cá nhân", "C. Tổ chức xã hội", "D. Cả ba phương án trên đều đúng"],
+                ans: "D",
+                explain: "Chủ thể QHPL hành chính gồm cơ quan nhà nước, cá nhân, tổ chức xã hội.",
+                keyword: "chủ thể hành chính",
+                tip: "Cả 3 đều đúng."
+            },
+            {
+                id: 180, part: 4, level: 2,
+                q: "Khẳng định nào sau đây là đúng:",
+                options: [
+                    "A. Quan hệ pháp luật hành chính là một trong những loại quan hệ có sự bất bình đẳng giữa các bên tham gia.",
+                    "B. Chỉ trong quan hệ pháp luật hành chính mới có sự bất bình đẳng giữa các bên tham gia.",
+                    "C. Mọi quan hệ pháp luật hành chính có sự bình đẳng giữa các bên tham gia.",
+                    "D. Nếu có sự bất bình đẳng giữa các chủ thể tham gia một quan hệ pháp luật thì quan hệ đó là quan hệ pháp luật hành chính."
+                ],
+                ans: "A",
+                explain: "QHPL hành chính mang tính chất quyền lực - phục tùng (bất bình đẳng ý chí).",
+                keyword: "bất bình đẳng",
+                tip: "Một trong những quan hệ bất bình đẳng."
+            },
+            {
+                id: 181, part: 4, level: 2,
+                q: "Khẳng định nào sau đây là đúng:",
+                options: [
+                    "A. Viện kiểm sát nhân dân không thể là đối tượng quản lý trong quan hệ pháp luật hành chính.",
+                    "B. Người nước ngoài không thể là đối tượng quản lý trong quan hệ pháp luật hành chính.",
+                    "C. Ngoài Đảng Cộng sản Việt Nam, mọi tổ chức khác đều là đối tượng quản lý trong quan hệ pháp luật hành chính.",
+                    "D. Đối tượng quản lý trong quan hệ pháp luật hành chính có thể là mọi cá nhân, tổ chức."
+                ],
+                ans: "D",
+                explain: "Mọi cá nhân, tổ chức trên lãnh thổ VN đều có thể là đối tượng quản lý hành chính.",
+                keyword: "đối tượng quản lý HC",
+                tip: "Mọi cá nhân, tổ chức."
+            },
+            {
+                id: 182, part: 4, level: 2,
+                q: "Hành vi gây thiệt hại được thực hiện bởi một người chưa đủ 14 tuổi không phải là vi phạm hành chính, vì:",
+                options: [
+                    "A. Người thực hiện hành vi không có lỗi",
+                    "B. Người đó chưa đủ tuổi chịu trách nhiệm hành chính",
+                    "C. Hành vi đó không trái pháp luật",
+                    "D. Hành vi đó không nguy hiểm cho xã hội"
+                ],
+                ans: "B",
+                explain: "Độ tuổi chịu trách nhiệm hành chính bắt đầu từ đủ 14 tuổi trở lên.",
+                keyword: "chưa đủ 14 tuổi",
+                tip: "Mốc tuổi VPHC = 14."
+            },
+            {
+                id: 183, part: 4, level: 2,
+                q: "Chế tài nào đã được áp dụng trong trường hợp An bị cảnh sát phạt 150.000 đồng về hành vi không đội mũ bảo hiểm khi điều khiển xe môtô:",
+                options: ["A. Chế tài kỷ luật", "B. Chế tài hình sự", "C. Chế tài hành chính", "D. Chế tài dân sự"],
+                ans: "C",
+                explain: "CSGT xử phạt vi phạm giao thông là chế tài hành chính.",
+                keyword: "phạt 150k",
+                tip: "Hành chính."
+            },
+            {
+                id: 184, part: 4, level: 3,
+                q: "Khẳng định nào sau đây là đúng:",
+                options: [
+                    "A. Trong quan hệ pháp luật hành chính, có thể không có sự tham gia của cơ quan hành chính nhà nước",
+                    "B. Trong quan hệ pháp luật hành chính, buộc phải có sự tham gia của cơ quan hành chính nhà nước",
+                    "C. Trong quan hệ pháp luật hành chính, luôn chỉ có một bên là cơ quan hành chính nhà nước",
+                    "D. Giữa hai công dân, trong mọi trường hợp không thể hình thành quan hệ pháp luật hành chính"
+                ],
+                ans: "A",
+                explain: "Có thể là quan hệ hành chính nội bộ hoặc cơ quan nhà nước khác thực hiện hoạt động hành chính (ví dụ Tòa án, VKS).",
+                keyword: "có thể không có CQHCNN",
+                tip: "Đáp án gốc TMU: A."
+            },
+            {
+                id: 185, part: 4, level: 3,
+                q: "Khẳng định nào sau đây là đúng:",
+                options: [
+                    "A. Trong mọi trường hợp, hậu quả của hành vi không phải là yếu tố bắt buộc trong cấu thành của vi phạm hành chính.",
+                    "B. Hậu quả của hành vi là yếu tố bắt buộc trong cấu thành của một vi phạm hành chính cụ thể.",
+                    "C. Nếu chưa gây ra hậu quả thì hành vi nguy hiểm cho xã hội không thể trở thành vi phạm hành chính.",
+                    "D. Cả ba phương án trên đều đúng."
+                ],
+                ans: "B",
+                explain: "Tùy từng VPHC cụ thể (cấu thành vật chất) thì hậu quả là bắt buộc.",
+                keyword: "cấu thành VPHC",
+                tip: "B."
+            },
+            {
+                id: 186, part: 4, level: 3,
+                q: "Không xử phạt vi phạm hành chính trong trường hợp nào sau đây:",
+                options: [
+                    "A. Hành vi nguy hiểm cho xã hội nhưng pháp luật không quy định là vi phạm hành chính",
+                    "B. Người thực hiện hành vi nguy hiểm cho xã hội không có năng lực trách nhiệm hành chính",
+                    "C. Hết thời hiệu xử phạt vi phạm hành chính",
+                    "D. Cả ba phương án trên"
+                ],
+                ans: "D",
+                explain: "Cả 3 đều là căn cứ không xử phạt VPHC.",
+                keyword: "không xử phạt VPHC",
+                tip: "Cả 3 đều đúng."
+            },
+
+            // --- PHẦN 5: LUẬT HÌNH SỰ (Câu 187 → 200) ---
+            {
+                id: 187, part: 5, level: 1,
+                q: "Trong luật hình sự, phạt tiền là:",
+                options: ["A. Hình phạt bổ sung", "B. Hình phạt chính", "C. Hình phạt chính hoặc hình phạt bổ sung", "D. Biện pháp tư pháp khác"],
+                ans: "C",
+                explain: "Phạt tiền vừa là hình phạt chính vừa có thể là hình phạt bổ sung.",
+                keyword: "phạt tiền hình sự",
+                tip: "Chính hoặc bổ sung."
+            },
+            {
+                id: 188, part: 5, level: 1,
+                q: "Chế tài nào sau đây luôn là chế tài hình sự:",
+                options: ["A. Tù có thời hạn", "B. Phạt tiền", "C. Cảnh cáo", "D. Cả ba phương án trên"],
+                ans: "A",
+                explain: "Chỉ riêng Tù có thời hạn luôn thuộc luật hình sự.",
+                keyword: "luôn là hình sự",
+                tip: "Tù có thời hạn."
+            },
+            {
+                id: 189, part: 5, level: 1,
+                q: "Người không phải chịu trách nhiệm hình sự về tội phạm nghiêm trọng là:",
+                options: [
+                    "A. Người từ đủ 14 tuổi đến dưới 16 tuổi",
+                    "B. Người từ đủ 18 tuổi trở lên",
+                    "C. Người từ đủ 16 tuổi đến dưới 18 tuổi",
+                    "D. Cả ba phương án trên"
+                ],
+                ans: "A",
+                explain: "Người từ đủ 14 đến dưới 16 tuổi chỉ chịu TNHS về tội rất nghiêm trọng do cố ý hoặc đặc biệt nghiêm trọng.",
+                keyword: "không chịu tội nghiêm trọng",
+                tip: "14 đến dưới 16 tuổi."
+            },
+            {
+                id: 190, part: 5, level: 1,
+                q: "Chế tài hình sự được áp dụng đối với:",
+                options: ["A. Tổ chức", "B. Cá nhân", "C. Pháp nhân", "D. Cả ba phương án trên đều đúng"],
+                ans: "B",
+                explain: "Theo Giáo trình TMU / ngân hàng gốc, chế tài hình sự (truyền thống) áp dụng đối với Cá nhân.",
+                keyword: "chế tài hình sự áp dụng",
+                tip: "Đáp án gốc TMU: B (Cá nhân)."
+            },
+            {
+                id: 191, part: 5, level: 1,
+                q: "Người phải chịu trách nhiệm hình sự về mọi tội phạm là:",
+                options: [
+                    "A. Người từ đủ 14 tuổi trở lên",
+                    "B. Người từ đủ 16 tuổi trở lên",
+                    "C. Người từ đủ 14 tuổi trở lên nhưng chưa đủ 16 tuổi",
+                    "D. Cả 3 phương án trên"
+                ],
+                ans: "B",
+                explain: "Từ đủ 16 tuổi trở lên chịu TNHS về mọi tội phạm.",
+                keyword: "mọi tội phạm",
+                tip: "Đủ 16 tuổi."
+            },
+            {
+                id: 192, part: 5, level: 1,
+                q: "Cải tạo không giam giữ là:",
+                options: ["A. Biện pháp tư pháp khác.", "B. Biện pháp xử phạt hành chính.", "C. Hình phạt chính.", "D. Hình phạt bổ sung."],
+                ans: "C",
+                explain: "Cải tạo không giam giữ nằm trong hệ thống hình phạt chính (Điều 32 BLHS).",
+                keyword: "cải tạo không giam giữ",
+                tip: "Hình phạt chính."
+            },
+            {
+                id: 193, part: 5, level: 1,
+                q: "Hình phạt là biện pháp pháp lý mà nhà nước dự kiến sẽ áp dụng đối với:",
+                options: [
+                    "A. Cá nhân phạm tội.",
+                    "B. Cá nhân vi phạm pháp luật dân sự",
+                    "C. Các tổ chức, cá nhân vi phạm hành chính.",
+                    "D. Cán bộ, công chức, người lao động, học sinh, sinh viên vi phạm kỷ luật."
+                ],
+                ans: "A",
+                explain: "Hình phạt là chế tài hình sự áp dụng đối với người phạm tội.",
+                keyword: "hình phạt",
+                tip: "Cá nhân phạm tội."
+            },
+            {
+                id: 194, part: 5, level: 2,
+                q: "Đối với mỗi tội phạm, kèm theo hình phạt chính có thể tuyên:",
+                options: [
+                    "A. Một hình phạt bổ sung",
+                    "B. Nhiều hình phạt bổ sung",
+                    "C. Không áp dụng hình phạt bổ sung nào",
+                    "D. Cả ba phương án trên"
+                ],
+                ans: "D",
+                explain: "1 hình phạt chính + (0, 1 hoặc nhiều) hình phạt bổ sung.",
+                keyword: "hình phạt bổ sung",
+                tip: "Cả 3 đều đúng."
+            },
+            {
+                id: 195, part: 5, level: 2,
+                q: "Loại chế tài nào sau đây không áp dụng đối với tổ chức:",
+                options: ["A. Tù có thời hạn.", "B. Cảnh cáo.", "C. Phạt tiền.", "D. Tịch thu tài sản."],
+                ans: "A",
+                explain: "Không thể phạt tù tổ chức.",
+                keyword: "tổ chức",
+                tip: "Tù có thời hạn."
+            },
+            {
+                id: 196, part: 5, level: 2,
+                q: "Khẳng định nào sau đây là đúng:",
+                options: [
+                    "A. Phạt tiền chỉ được áp dụng đối với cá nhân, tổ chức phạm tội, vi phạm hành chính hoặc vi phạm dân sự",
+                    "B. Phạt tiền chỉ được áp dụng đối với cá nhân phạm tội, vi phạm hành chính hoặc vi phạm dân sự",
+                    "C. Phạt tiền được áp dụng đối với người phạm tội; cá nhân, tổ chức vi phạm hành chính; cá nhân, tổ chức vi phạm dân sự",
+                    "D. Phạt tiền được áp dụng đối với người phạm tội; cá nhân, tổ chức vi phạm hành chính; cá nhân, tổ chức vi phạm dân sự; cá nhân, tổ chức vi phạm kỷ luật"
+                ],
+                ans: "C",
+                explain: "Phạt tiền áp dụng đối với người phạm tội, cá nhân/tổ chức VPHC và dân sự (không áp dụng trong kỷ luật).",
+                keyword: "phạt tiền áp dụng",
+                tip: "Loại kỷ luật → C."
+            },
+            {
+                id: 197, part: 5, level: 2,
+                q: "Phương án nào sau đây là sai:",
+                options: [
+                    "A. Người từ đủ 14 tuổi trở lên phải chịu trách nhiệm hình sự về mọi tội phạm",
+                    "B. Người từ đủ 16 tuổi trở lên phải chịu trách nhiệm hình sự về mọi tội phạm",
+                    "C. Người từ đủ 14 tuổi trở lên nhưng chưa đủ 16 tuổi phải chịu trách nhiệm về tội phạm rất nghiêm trọng do cố ý hoặc tội phạm đặc biệt nghiêm trọng",
+                    "D. Người dưới 18 tuổi không bị áp dụng hình phạt tù chung thân, tử hình"
+                ],
+                ans: "A",
+                explain: "Đủ 16 tuổi mới chịu trách nhiệm hình sự về mọi tội phạm.",
+                keyword: "14 tuổi • mọi tội phạm",
+                tip: "A sai (phải là 16 tuổi)."
+            },
+            {
+                id: 198, part: 5, level: 3,
+                q: "Loại chế tài nào sau đây không phải là hình phạt:",
+                options: ["A. Cảnh cáo", "B. Án treo", "C. Phạt tiền", "D. Tù có thời hạn"],
+                ans: "B",
+                explain: "Án treo là biện pháp miễn chấp hành hình phạt tù có điều kiện, KHÔNG phải là hình phạt.",
+                keyword: "án treo",
+                tip: "Án treo KHÔNG phải hình phạt."
+            },
+            {
+                id: 199, part: 5, level: 3,
+                q: "Khẳng định nào sau đây là đúng:",
+                options: [
+                    "A. Một hành vi bị coi là tội phạm thì không thể là vi phạm hành chính",
+                    "B. Một hành vi có thể bị coi là tội phạm, vừa bị coi là vi phạm kỷ luật",
+                    "C. Một hành vi vừa bị coi được coi là tội phạm, vừa bị coi là vi phạm kỷ luật và vi phạm dân sự",
+                    "D. Cả ba phương án trên đều đúng"
+                ],
+                ans: "D",
+                explain: "Cả 3 khẳng định đều hoàn toàn chính xác.",
+                keyword: "tội phạm và các vi phạm khác",
+                tip: "Cả 3 đều đúng."
+            },
+            {
+                id: 200, part: 5, level: 3,
+                q: "Hành vi gây thiệt hại trong tình thế cấp thiết không phải là vi phạm pháp luật, vì:",
+                options: [
+                    "A. Hành vi đó không trái pháp luật.",
+                    "B. Người thực hiện hành vi có lỗi vô ý.",
+                    "C. Mức độ thiệt hại nhỏ hơn thiệt hại cần ngăn ngừa.",
+                    "D. Hành vi đó gây nguy hiểm không đáng kể cho xã hội."
+                ],
+                ans: "A",
+                explain: "Tình thế cấp thiết là trường hợp loại trừ tính trái pháp luật.",
+                keyword: "tình thế cấp thiết",
+                tip: "Không trái pháp luật."
+            }
+        ];
+
+        // ============================================================
+        // TRẠNG THÁI ỨNG DỤNG & LƯU TRỮ LOCALSTORAGE
+        // ============================================================
+        let state = {
+            mistakes: JSON.parse(localStorage.getItem('tlaw_mistakes') || '[]'),
+            correctCount: parseInt(localStorage.getItem('tlaw_correct') || '0', 10),
+            highScore: localStorage.getItem('tlaw_highscore') || null,
+            practiceAnswers: JSON.parse(localStorage.getItem('tlaw_practice_answers') || '{}')
+        };
+
+        let exam = {
+            questions: [],
+            answers: {},
+            currentIndex: 0,
+            timeLeft: 3600, // 60 phút = 3600 giây
+            timerId: null,
+            submitted: false
+        };
+
+        // Cập nhật giao diện thống kê & huy hiệu Sổ lỗi
+        function updateStatsUI() {
+            document.getElementById('stat-total').textContent = QUESTIONS.length;
+            document.getElementById('stat-correct').textContent = state.correctCount;
+            document.getElementById('stat-mistakes').textContent = state.mistakes.length;
+            document.getElementById('stat-highscore').textContent = state.highScore !== null ? state.highScore + ' / 10' : '--';
+            document.getElementById('mistake-badge-desktop').textContent = state.mistakes.length;
+            document.getElementById('mistake-badge-mobile').textContent = state.mistakes.length;
+        }
+
+        function saveState() {
+            localStorage.setItem('tlaw_mistakes', JSON.stringify(state.mistakes));
+            localStorage.setItem('tlaw_correct', state.correctCount.toString());
+            localStorage.setItem('tlaw_practice_answers', JSON.stringify(state.practiceAnswers));
+            if (state.highScore !== null) localStorage.setItem('tlaw_highscore', state.highScore);
+            updateStatsUI();
+        }
+
+        function saveExamState() {
+            if (!exam.questions || exam.questions.length === 0) return;
+            localStorage.setItem('tlaw_exam_state', JSON.stringify({
+                questionIds: exam.questions.map(q => q.id),
+                answers: exam.answers,
+                currentIndex: exam.currentIndex,
+                timeLeft: exam.timeLeft,
+                submitted: exam.submitted
+            }));
+        }
+
+        function restoreExamState() {
+            const raw = localStorage.getItem('tlaw_exam_state');
+            if (!raw) return;
+            try {
+                const saved = JSON.parse(raw);
+                if (!saved.questionIds || saved.questionIds.length === 0) return;
+                const qs = saved.questionIds.map(id => QUESTIONS.find(q => q.id === id)).filter(Boolean);
+                if (qs.length === 0) return;
+
+                exam.questions = qs;
+                exam.answers = saved.answers || {};
+                exam.currentIndex = saved.currentIndex || 0;
+                exam.timeLeft = typeof saved.timeLeft === 'number' ? saved.timeLeft : 3600;
+                exam.submitted = !!saved.submitted;
+
+                document.getElementById('exam-intro').classList.add('hidden');
+                document.getElementById('exam-active').classList.remove('hidden');
+
+                if (exam.submitted) {
+                    let right = 0;
+                    exam.questions.forEach(q => { if (exam.answers[q.id] === q.ans) right++; });
+                    const score = ((right / exam.questions.length) * 10).toFixed(2);
+                    document.getElementById('exam-score').textContent = score;
+                    document.getElementById('exam-summary').textContent = `Đúng ${right} / ${exam.questions.length} câu • Đã khôi phục bài thi gần nhất`;
+                    document.getElementById('exam-result-box').classList.remove('hidden');
+                    document.getElementById('btn-submit-exam').classList.add('hidden');
+                    document.getElementById('btn-retry-exam').classList.remove('hidden');
+                } else {
+                    document.getElementById('exam-result-box').classList.add('hidden');
+                    document.getElementById('btn-submit-exam').classList.remove('hidden');
+                    document.getElementById('btn-retry-exam').classList.add('hidden');
+                    clearInterval(exam.timerId);
+                    exam.timerId = setInterval(() => {
+                        exam.timeLeft--;
+                        updateTimerUI();
+                        saveExamState();
+                        if (exam.timeLeft <= 0) submitExam();
+                    }, 1000);
+                }
+                renderExamQuestion();
+                renderExamPalette();
+                updateTimerUI();
+            } catch (e) {
+                console.error('Không thể khôi phục bài thi:', e);
+            }
+        }
+
+        function resetPracticeProgress() {
+            if (Object.keys(state.practiceAnswers).length === 0) return;
+            openModal('Làm lại phần Luyện tập?', 'Toàn bộ đáp án đã chọn ở tab Luyện tập sẽ được đặt lại để bạn làm mới (Sổ lỗi vẫn được giữ nguyên).', () => {
+                state.practiceAnswers = {};
+                saveState();
+                applyPracticeFilter();
+            });
+        }
+
+        // Chuyển đổi giữa các Tab
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById(`tab-${tabName}`).classList.remove('hidden');
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('bg-white', 'text-indigo-700', 'shadow-sm');
+                btn.classList.add('text-slate-600', 'hover:text-slate-900');
+            });
+            const activeNav = document.getElementById(`nav-${tabName}`);
+            if (activeNav) {
+                activeNav.classList.add('bg-white', 'text-indigo-700', 'shadow-sm');
+                activeNav.classList.remove('text-slate-600', 'hover:text-slate-900');
+            }
+
+            document.querySelectorAll('.mnav-btn').forEach(btn => {
+                btn.classList.remove('bg-indigo-100', 'text-indigo-700');
+                btn.classList.add('text-slate-600');
+            });
+            const activeMNav = document.getElementById(`mnav-${tabName}`);
+            if (activeMNav) {
+                activeMNav.classList.add('bg-indigo-100', 'text-indigo-700');
+                activeMNav.classList.remove('text-slate-600');
+            }
+
+            if (tabName === 'practice') applyPracticeFilter();
+            if (tabName === 'mistakes') renderMistakes();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ============================================================
+        // HỖ TRỢ HIỂN THỊ KHỐI GIẢI THÍCH + KEYWORD + MẸO NHỚ
+        // ============================================================
+        function buildExplanationHTML(q) {
+            return `
+                <div class="p-4 rounded-2xl bg-indigo-50/80 border border-indigo-200 space-y-2 text-sm fade-in">
+                    <div class="flex items-center gap-2 font-bold text-indigo-900">
+                        <i class="fa-solid fa-book-open text-indigo-600"></i>
+                        <span>Giải thích chi tiết (Giáo trình TMU 2021) — Đáp án đúng: <span class="text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded">${q.ans}</span></span>
+                    </div>
+                    <p class="text-slate-700 leading-relaxed">${q.explain}</p>
+                    <div class="flex flex-col sm:flex-row gap-2 pt-2">
+                        <div class="flex-1 bg-white px-3 py-2 rounded-xl border border-indigo-100">
+                            <span class="text-[11px] font-bold uppercase text-indigo-600 block"><i class="fa-solid fa-key mr-1"></i>Keyword ăn điểm</span>
+                            <span class="text-xs font-semibold text-slate-800">${q.keyword}</span>
+                        </div>
+                        <div class="flex-1 bg-amber-50 px-3 py-2 rounded-xl border border-amber-200">
+                            <span class="text-[11px] font-bold uppercase text-amber-700 block"><i class="fa-solid fa-lightbulb mr-1"></i>Mẹo nhớ 100%</span>
+                            <span class="text-xs font-semibold text-amber-900">${q.tip}</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // ============================================================
+        // PHẦN 2: CHẾ ĐỘ LUYỆN TẬP
+        // ============================================================
+        function applyPracticeFilter() {
+            const part = document.getElementById('filter-part').value;
+            const level = document.getElementById('filter-level').value;
+            const keyword = document.getElementById('filter-search').value.trim().toLowerCase();
+
+            const filtered = QUESTIONS.filter(q => {
+                const matchPart = part === 'all' || q.part === parseInt(part, 10);
+                const matchLevel = level === 'all' || q.level === parseInt(level, 10);
+                const matchSearch = !keyword || q.q.toLowerCase().includes(keyword) || q.keyword.toLowerCase().includes(keyword);
+                return matchPart && matchLevel && matchSearch;
+            });
+
+            document.getElementById('practice-count').textContent = filtered.length;
+            const container = document.getElementById('practice-container');
+            if (filtered.length === 0) {
+                container.innerHTML = `<div class="bg-white rounded-2xl p-10 text-center text-slate-500 border border-slate-200">Không tìm thấy câu hỏi phù hợp với bộ lọc.</div>`;
+                return;
+            }
+
+            container.innerHTML = filtered.map((q, idx) => {
+                const chosen = state.practiceAnswers[q.id];
+                return `
+                    <div class="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200 shadow-sm">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                            <div class="flex items-center gap-2">
+                                <span class="bg-slate-800 text-white text-xs font-bold px-2.5 py-1 rounded-full">Câu ${q.id}</span>
+                                <span class="bg-slate-100 text-slate-600 text-xs font-semibold px-2.5 py-1 rounded-full">Phần ${q.part}</span>
+                                <span class="text-xs font-semibold px-2.5 py-1 rounded-full level-${q.level}">Cấp độ ${q.level}</span>
+                            </div>
+                        </div>
+                        <p class="font-bold text-slate-900 text-sm sm:text-base leading-relaxed mb-4">${q.q}</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            ${q.options.map(opt => {
+                                const letter = opt.trim().charAt(0);
+                                let cls = "bg-slate-50 hover:bg-indigo-50 border-slate-200 text-slate-800";
+                                if (chosen) {
+                                    if (letter === q.ans) cls = "bg-emerald-100 border-emerald-500 text-emerald-900 font-semibold";
+                                    else if (letter === chosen) cls = "bg-rose-100 border-rose-500 text-rose-900 font-semibold";
+                                    else cls = "bg-slate-50 border-slate-100 text-slate-400";
+                                }
+                                return `
+                                    <button onclick="selectPracticeAnswer(${q.id}, '${letter}')" class="option-btn text-left p-3 rounded-xl border-2 text-sm ${cls}">
+                                        ${opt}
+                                    </button>
+                                `;
+                            }).join('')}
+                        </div>
+                        ${chosen ? `<div class="mt-4">${buildExplanationHTML(q)}</div>` : ''}
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function selectPracticeAnswer(qId, letter) {
+            if (state.practiceAnswers[qId]) return;
+            const q = QUESTIONS.find(x => x.id === qId);
+            state.practiceAnswers[qId] = letter;
+            if (letter === q.ans) {
+                state.correctCount++;
+            } else {
+                addMistake(qId);
+            }
+            saveState();
+            applyPracticeFilter();
+        }
+
+        // ============================================================
+        // PHẦN 3: THI THỬ NGẪU NHIÊN 50 CÂU / 60 PHÚT THEO MA TRẬN TMU
+        // ============================================================
+        function shuffle(arr) {
+            const a = [...arr];
+            for (let i = a.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [a[i], a[j]] = [a[j], a[i]];
+            }
+            return a;
+        }
+
+        function generateExamQuestions() {
+            // Ma trận chuẩn TMU (50 câu): Phần 1 (3-2-0), Phần 2 (7-11-2), Phần 3 (4-4-12), Phần 4 (0-1-1), Phần 5 (1-1-1)
+            const matrix = [
+                { part: 1, level: 1, count: 3 }, { part: 1, level: 2, count: 2 },
+                { part: 2, level: 1, count: 7 }, { part: 2, level: 2, count: 11 }, { part: 2, level: 3, count: 2 },
+                { part: 3, level: 1, count: 4 }, { part: 3, level: 2, count: 4 }, { part: 3, level: 3, count: 12 },
+                { part: 4, level: 2, count: 1 }, { part: 4, level: 3, count: 1 },
+                { part: 5, level: 1, count: 1 }, { part: 5, level: 2, count: 1 }, { part: 5, level: 3, count: 1 }
+            ];
+            let selected = [];
+            let usedIds = new Set();
+
+            // 1. Lấy đúng theo ma trận từng ô (Part + Level)
+            matrix.forEach(m => {
+                const pool = shuffle(QUESTIONS.filter(q => q.part === m.part && q.level === m.level && !usedIds.has(q.id)));
+                pool.slice(0, m.count).forEach(q => { selected.push(q); usedIds.add(q.id); });
+            });
+
+            // 2. Bổ sung ngẫu nhiên cho đủ 50 câu (hoặc tối đa số câu có trong ngân hàng)
+            if (selected.length < Math.min(50, QUESTIONS.length)) {
+                const remaining = shuffle(QUESTIONS.filter(q => !usedIds.has(q.id)));
+                while (selected.length < Math.min(50, QUESTIONS.length) && remaining.length > 0) {
+                    const q = remaining.pop();
+                    selected.push(q);
+                    usedIds.add(q.id);
+                }
+            }
+            return selected;
+        }
+
+        function startRandomExam() {
+            clearInterval(exam.timerId);
+            exam.questions = generateExamQuestions();
+            exam.answers = {};
+            exam.currentIndex = 0;
+            exam.timeLeft = 60 * 60; // 60 phút
+            exam.submitted = false;
+
+            document.getElementById('exam-intro').classList.add('hidden');
+            document.getElementById('exam-active').classList.remove('hidden');
+            document.getElementById('exam-result-box').classList.add('hidden');
+            document.getElementById('btn-submit-exam').classList.remove('hidden');
+            document.getElementById('btn-retry-exam').classList.add('hidden');
+
+            switchTab('exam');
+            renderExamQuestion();
+            renderExamPalette();
+            updateTimerUI();
+            saveExamState();
+
+            exam.timerId = setInterval(() => {
+                exam.timeLeft--;
+                updateTimerUI();
+                saveExamState();
+                if (exam.timeLeft <= 0) {
+                    submitExam();
+                }
+            }, 1000);
+        }
+
+        function updateTimerUI() {
+            const m = Math.floor(exam.timeLeft / 60).toString().padStart(2, '0');
+            const s = (exam.timeLeft % 60).toString().padStart(2, '0');
+            const el = document.getElementById('exam-timer');
+            el.textContent = `${m}:${s}`;
+            if (exam.timeLeft < 300) el.classList.add('text-rose-400');
+            else el.classList.remove('text-rose-400');
+        }
+
+        function renderExamQuestion() {
+            const q = exam.questions[exam.currentIndex];
+            const total = exam.questions.length;
+            const chosen = exam.answers[q.id];
+
+            document.getElementById('exam-q-index').textContent = `Câu ${exam.currentIndex + 1} / ${total}`;
+            document.getElementById('exam-q-part').textContent = `Phần ${q.part}`;
+            const lvlEl = document.getElementById('exam-q-level');
+            lvlEl.textContent = `Cấp độ ${q.level}`;
+            lvlEl.className = `text-xs font-semibold px-2.5 py-1 rounded-full level-${q.level}`;
+            document.getElementById('exam-q-origin').textContent = `Mã câu gốc: #${q.id}`;
+            document.getElementById('exam-q-text').textContent = q.q;
+
+            const optsEl = document.getElementById('exam-q-options');
+            optsEl.innerHTML = q.options.map(opt => {
+                const letter = opt.trim().charAt(0);
+                let cls = "bg-slate-50 hover:bg-indigo-50 border-slate-200 text-slate-800";
+                if (exam.submitted) {
+                    if (letter === q.ans) cls = "bg-emerald-100 border-emerald-500 text-emerald-900 font-bold";
+                    else if (letter === chosen) cls = "bg-rose-100 border-rose-500 text-rose-900 font-bold";
+                } else if (letter === chosen) {
+                    cls = "bg-indigo-100 border-indigo-600 text-indigo-900 font-bold shadow-sm";
+                }
+                return `
+                    <button onclick="selectExamAnswer('${letter}')" ${exam.submitted ? 'disabled' : ''} class="option-btn w-full text-left p-3.5 sm:p-4 rounded-xl border-2 text-sm sm:text-base ${cls}">
+                        ${opt}
+                    </button>
+                `;
+            }).join('');
+
+            const expEl = document.getElementById('exam-q-explanation');
+            if (exam.submitted) {
+                expEl.innerHTML = buildExplanationHTML(q);
+                expEl.classList.remove('hidden');
+            } else {
+                expEl.classList.add('hidden');
+            }
+
+            document.getElementById('btn-prev-q').disabled = exam.currentIndex === 0;
+            document.getElementById('btn-next-q').disabled = exam.currentIndex === total - 1;
+        }
+
+        function renderExamPalette() {
+            const el = document.getElementById('exam-palette');
+            el.innerHTML = exam.questions.map((q, idx) => {
+                const chosen = exam.answers[q.id];
+                let cls = "bg-slate-100 text-slate-600 border-slate-200";
+                if (exam.submitted) {
+                    cls = (chosen === q.ans) ? "bg-emerald-500 text-white border-emerald-600" : "bg-rose-500 text-white border-rose-600";
+                } else if (chosen) {
+                    cls = "bg-indigo-600 text-white border-indigo-700";
+                }
+                if (idx === exam.currentIndex) cls += " ring-2 ring-amber-400";
+                return `<button onclick="jumpExamQuestion(${idx})" class="h-9 rounded-lg text-xs font-bold border ${cls} transition">${idx + 1}</button>`;
+            }).join('');
+        }
+
+        function selectExamAnswer(letter) {
+            if (exam.submitted) return;
+            const q = exam.questions[exam.currentIndex];
+            exam.answers[q.id] = letter;
+            saveExamState();
+            renderExamQuestion();
+            renderExamPalette();
+        }
+
+        function jumpExamQuestion(idx) {
+            exam.currentIndex = idx;
+            saveExamState();
+            renderExamQuestion();
+            renderExamPalette();
+        }
+
+        function jumpExamQuestion(idx) {
+            exam.currentIndex = idx;
+            renderExamQuestion();
+            renderExamPalette();
+        }
+
+        function prevExamQuestion() { if (exam.currentIndex > 0) jumpExamQuestion(exam.currentIndex - 1); }
+        function nextExamQuestion() { if (exam.currentIndex < exam.questions.length - 1) jumpExamQuestion(exam.currentIndex + 1); }
+
+        function confirmSubmitExam() {
+            const answered = Object.keys(exam.answers).length;
+            const total = exam.questions.length;
+            openModal('Nộp bài thi?', `Bạn đã làm ${answered}/${total} câu. Các câu làm sai sẽ tự động được lưu vào Sổ lỗi để ôn lại.`, submitExam);
+        }
+
+        function submitExam() {
+            clearInterval(exam.timerId);
+            exam.submitted = true;
+            let right = 0;
+            exam.questions.forEach(q => {
+                if (exam.answers[q.id] === q.ans) {
+                    right++;
+                    state.correctCount++;
+                } else {
+                    addMistake(q.id);
+                }
+            });
+            const score = ((right / exam.questions.length) * 10).toFixed(2);
+            if (state.highScore === null || parseFloat(score) > parseFloat(state.highScore)) {
+                state.highScore = score;
+            }
+            saveState();
+            saveExamState();
+
+            document.getElementById('exam-score').textContent = score;
+            document.getElementById('exam-summary').textContent = `Đúng ${right} / ${exam.questions.length} câu • Đã lưu ${exam.questions.length - right} câu sai vào Sổ lỗi`;
+            document.getElementById('exam-result-box').classList.remove('hidden');
+            document.getElementById('btn-submit-exam').classList.add('hidden');
+            document.getElementById('btn-retry-exam').classList.remove('hidden');
+
+            renderExamQuestion();
+            renderExamPalette();
+        }
+
+        // ============================================================
+        // PHẦN 4: SỔ LỖI THÔNG MINH
+        // ============================================================
+        function renderMistakes() {
+            const container = document.getElementById('mistakes-container');
+            if (state.mistakes.length === 0) {
+                container.innerHTML = `
+                    <div class="bg-white rounded-3xl p-12 text-center border border-slate-200 shadow-sm">
+                        <div class="w-16 h-16 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto mb-4 text-2xl">
+                            <i class="fa-solid fa-face-smile-beam"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-1">Sổ lỗi đang trống!</h3>
+                        <p class="text-sm text-slate-500">Bạn chưa làm sai câu nào hoặc đã ôn sạch các lỗi cũ. Tiếp tục phát huy nhé!</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = state.mistakes.map(id => {
+                const q = QUESTIONS.find(x => x.id === id);
+                if (!q) return '';
+                return `
+                    <div class="bg-white rounded-3xl p-5 sm:p-6 border border-rose-200 shadow-sm">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                            <div class="flex items-center gap-2">
+                                <span class="bg-rose-600 text-white text-xs font-bold px-2.5 py-1 rounded-full">Câu #${q.id}</span>
+                                <span class="bg-slate-100 text-slate-600 text-xs font-semibold px-2.5 py-1 rounded-full">Phần ${q.part}</span>
+                                <span class="text-xs font-semibold px-2.5 py-1 rounded-full level-${q.level}">Cấp độ ${q.level}</span>
+                            </div>
+                            <button onclick="removeMistake(${q.id})" class="text-xs font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 px-3 py-1.5 rounded-lg transition">
+                                <i class="fa-solid fa-check mr-1"></i> Đã hiểu bài (Xóa)
+                            </button>
+                        </div>
+                        <p class="font-bold text-slate-900 text-sm sm:text-base mb-3">${q.q}</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-4 text-xs sm:text-sm">
+                            ${q.options.map(opt => {
+                                const isCorrect = opt.trim().charAt(0) === q.ans;
+                                return `<div class="p-2.5 rounded-xl border ${isCorrect ? 'bg-emerald-50 border-emerald-400 text-emerald-900 font-bold' : 'bg-slate-50 border-slate-100 text-slate-500'}">${opt}</div>`;
+                            }).join('')}
+                        </div>
+                        ${buildExplanationHTML(q)}
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // ============================================================
+        // HỘP THOẠI MODAL TÙY CHỈNH
+        // ============================================================
+        let modalCallback = null;
+        function openModal(title, desc, onConfirm) {
+            document.getElementById('modal-title').textContent = title;
+            document.getElementById('modal-desc').textContent = desc;
+            modalCallback = onConfirm;
+            document.getElementById('custom-modal').classList.remove('hidden');
+        }
+        function closeModal() {
+            document.getElementById('custom-modal').classList.add('hidden');
+            modalCallback = null;
+        }
+        document.getElementById('modal-confirm-btn').onclick = () => {
+            if (modalCallback) modalCallback();
+            closeModal();
+        };
+
+        // Khởi chạy ứng dụng
+        window.onload = function() {
+            updateStatsUI();
+            restoreExamState();
+            switchTab('home');
+        };
+    </script>
+</body>
+</html>
